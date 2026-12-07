@@ -54,7 +54,7 @@
                 <template x-for="day in days" :key="day">
                     <button type="button" class="flex min-h-16 min-w-0 flex-col items-stretch gap-0.5 bg-white p-1 text-left text-[10px]"
                             :class="{ '!bg-canvas text-slate-400': !inMonth(day), 'ring-2 ring-gold ring-inset': day === selectedDay, 'min-h-40': mode === 'Week' }"
-                            :aria-label="longDay(day) + ', ' + on(day).length + ' items'" @click="selectedDay = day">
+                            :aria-label="[dayNumber(day), ...on(day).map((item) => item.title), longDay(day), on(day).length + ' items'].join(' ')" @click="selectedDay = day">
                         <span class="self-start rounded-full px-1" :class="isToday(day) && 'bg-signal font-bold text-white'" x-text="dayNumber(day)"></span>
                         <template x-for="item in on(day).slice(0, mode === 'Week' ? 8 : 2)" :key="item.key">
                             <span class="truncate rounded px-1" :class="{{ $chip }}" x-text="item.title"></span>

@@ -80,6 +80,19 @@ class ShellTest extends TestCase
             ->assertSee('No active event');
     }
 
+    public function test_delete_controls_are_only_offered_to_administrators(): void
+    {
+        $controls = ['Delete event', 'Delete drafts', 'Delete selected tasks?'];
+
+        $staff = $this->actingAs(User::factory()->create())->get('/')->assertOk();
+        $staff->assertDontSee($controls[0])->assertDontSee('askDelete()', false);
+
+        $admin = $this->actingAs(User::factory()->admin()->create())->get('/')->assertOk();
+        foreach ($controls as $control) {
+            $admin->assertSee($control);
+        }
+    }
+
     public function test_seeding_adds_no_data(): void
     {
         $this->seed();

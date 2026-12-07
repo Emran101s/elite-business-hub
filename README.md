@@ -1,13 +1,14 @@
 # ORBIT
 
-Event operating system. **Phase 1: Premium V4 shell, sign-in and empty-state workspaces.**
-No event-management business functionality yet.
+Event operating system: Laravel, Blade, Tailwind CSS and Alpine.js.
+Handoff phases 1 to 6 are built.
 
-**Shell approved by Emran on 2026-12-07** as the base for later phases.
+**Parity with the original V4 is unverified.** ORBIT was built from `design-reference/orbit-v4-handoff.md`
+and `design-reference/orbit-v4-starter.jsx`. The original V4 canvas source and its screenshots were never
+available, so nothing here can be called an exact match.
 
-**Parity with the original V4 is still unverified.** Built from `design-reference/orbit-v4-handoff.md` and
-`design-reference/orbit-v4-starter.jsx`. The original V4 canvas source and its screenshots
-were not available, so parity with V4 has **not** been verified.
+Emran approved the shell (Phase 1) and shared components (Phase 2) on 2026-12-07.
+Phases 3 to 6 have not been reviewed yet.
 
 ## Run
 
@@ -15,62 +16,97 @@ were not available, so parity with V4 has **not** been verified.
     npm install
     copy .env.example .env      # first time only
     php artisan key:generate    # first time only
-    php artisan migrate
+    php artisan migrate         # run again after every update
     npm run build
     php artisan orbit:create-user
-    php artisan serve
+
+Then open the site through Laravel Herd, or run `php artisan serve`.
+
+`orbit:create-user` asks whether the account is an Administrator. The first one should be.
+
+**First load is slow on Windows.** After views change, the first page load can take about 30 seconds,
+because each freshly compiled view is slow to read the first time (antivirus scanning is the likely
+cause). Later loads are fast. The dashboard allows 120 seconds when `APP_ENV=local`.
+
+### Printed documents
+
+Set these in `.env`. Nothing is invented when they are empty; the print page warns instead.
+
+    ORBIT_COMPANY_NAME=
+    ORBIT_COMPANY_ADDRESS=
+    ORBIT_COMPANY_EMAIL=
+    ORBIT_COMPANY_PHONE=
+    ORBIT_COMPANY_TAX_NUMBER=
 
 ## Test
 
     php artisan test
     npm test
 
-## Where things live
+## Roles
 
-| Component | File | Behaviour | Tested by |
-|---|---|---|---|
-| Design tokens | `resources/css/app.css` | V4 palette and radii | screenshots |
-| Modules, dock, widgets | `config/orbit.php` | one list drives all navigation | `ShellTest` |
-| App shell | `resources/views/dashboard.blade.php` | landscape control room | screenshots |
-| Header | `components/shell/header.blade.php` | event context, fullscreen, sign out | `ShellTest`; fullscreen untested |
-| Module rail, dock | `components/shell/module-rail`, `floating-dock` | open module in active pane | browser check |
-| Panes, resize handle | `components/shell/workspace-pane`, `split-handle` | split, swap, 50:50, drag, arrow keys | browser check, `npm test` |
-| Floating widgets | `components/shell/floating-widget`, `widget-layer`, `widget-launcher` | add, drag, arrow keys, minimize, close, stacking | browser check, `npm test` |
-| Empty state, dark header | `components/ui/` | shared by all modules | `ShellTest` |
-| Layout and module state | `resources/js/workspace.js`, `shell.js` | held outside panes | `npm test` |
-| Selection rules | `resources/js/selection.js` | bulk actions reach visible rows only | `npm test`, browser check in gallery |
-| Component gallery | `resources/views/gallery/index.blade.php` | local development only | `ComponentGalleryTest` |
-| Sign-in | `app/Http/Controllers/Auth/`, `app/Http/Requests/Auth/` | throttled, no public registration | `ShellTest` |
+| Action | Administrator | Staff |
+|---|---|---|
+| View everything | yes | yes |
+| Add, edit or remove users; set roles | yes | no |
+| Add and edit clients, contacts, events, tasks, calendar, opportunities, documents | yes | yes |
+| Log client activities; issue, pay, fulfil or cancel documents | yes | yes |
+| Delete records, including client contacts | yes | no |
 
-Layout, widget positions and Mission Notes are saved in the browser (per user), not on the server.
+The last active Administrator cannot be removed or demoted.
 
-## Phase 2: shared components
+## Invoices and sales orders
 
-Approved by Emran on 2026-12-07.
+- JOD, held as integer fils. Each line takes up to three taxes, each simple or compound.
+- No tax name or rate is preset. **ORBIT does not give tax advice**: confirm rates with an accountant.
+- Amounts and each tax round half up, per line.
+- Only drafts can be edited or deleted. Issued documents are cancelled, never deleted.
+- Numbers (`INV-2026-0001`, `SO-2026-0001`) are never reused.
+- Client details are frozen on the document when it leaves Draft. Company details are not frozen.
+- PDF: open "Print or save PDF" and use the browser's print dialog.
+- These documents have not been checked against Jordanian e-invoicing or tax invoice requirements.
 
-In `resources/views/components/ui/`: button, field, input, select, status-badge, metric-card,
-search-filter-bar, data-table, bulk-action-bar, confirm-dialog, record-inspector,
-activity-timeline, loading-state, empty-state. List behaviour is in `resources/js/data-table.js`
-and `table.js`.
+## Implementation matrix
 
-Review them in the **Components** module (last icon in the rail). It appears only when
-`APP_ENV=local`, uses placeholder rows and saves nothing.
+"Backend" means saved on the server with validation and permissions. Parity status is the same for every
+row: **unverified against original V4**.
 
-Not covered yet: server persistence, server-side validation and permissions, pagination,
-and the document template (Phase 5).
+| Component | File | Behaviour | Data | Tests |
+|---|---|---|---|---|
+| Design tokens | `resources/css/app.css` | V4 palette and radii | n/a | screenshots |
+| Shell, header, rail, dock | `views/dashboard.blade.php`, `components/shell/` | landscape control room | n/a | `ShellTest`; fullscreen untested |
+| Panes and widgets | `resources/js/workspace.js`, `shell.js` | split, swap, resize, drag, minimize | backend (per account) and browser | `tests/js/workspace.test.js` |
+| Sign-in | `app/Http/Controllers/Auth/` | throttled, no public registration | backend | `ShellTest` |
+| Shared components | `components/ui/` | table, bulk bar, dialogs, inspector, forms | n/a | `ComponentGalleryTest`, `table.test.js` |
+| Users | `modules/users`, `UserController` | list, roles, status, bulk actions | backend | `DirectoryApiTest` |
+| Clients and contacts | `modules/clients`, `ClientController`, `ContactController`, `ActivityController` | list, contacts, activity history | backend | `DirectoryApiTest` |
+| Events | `components/shell/event-switcher`, `EventController` | choose and edit the active event | backend | `DirectoryApiTest` |
+| Tasks, board, timeline | `modules/tasks`, `board`, `timeline`, `TaskController` | bulk edits, drag, dependencies | backend | `OperationsApiTest`, `insights.test.js` |
+| Calendar | `modules/calendar`, `CalendarController` | month, week, agenda, layers | backend | `OperationsApiTest`, `insights.test.js` |
+| CRM | `modules/crm`, `OpportunityController` | pipeline, weighted forecast | backend | `OperationsApiTest`, `insights.test.js` |
+| Cards, People | `modules/cards`, `people` | read-only summaries of the active event | derived from backend | `insights.test.js` (figures); browser check |
+| Invoice, Sales order | `components/ui/document-module`, `DocumentController`, `DocumentTotals` | line taxes, status steps, numbering | backend | `DocumentApiTest`, `document-totals.test.js` |
+| Print view | `views/documents/print.blade.php` | A4 print styles | backend | `DocumentApiTest`; one PDF checked by eye |
+| Component gallery | `views/gallery/` | local development only | demo, saves nothing | `ComponentGalleryTest` |
 
-## Rules for later phases
+Checked by hand in Chrome at 1440x900, with layout screenshots at 1920x1080 and 1024x768 in
+`design-reference/screenshots/`. Lighthouse accessibility (snapshot of one screen, 1440x900): 100.
+There are no automated browser tests, and no screen reader or other browser was tried.
 
-- Keep module data in `moduleStore.for(key)`, never inside a pane.
-- Take bulk-action targets from `actionableIds()`, and call `pruneSelection()` when search or filter changes.
-  Enforce the same limit and permissions on the server.
+## Rules for new work
 
-## Known differences from the starter
+- Keep module UI state in `moduleStore.for(key)` and server records in `Alpine.store('data')`.
+- Take bulk-action targets from `actionableIds()`; enforce the same limit and permissions on the server.
+- Render icons with `svg()`. `<x-lucide-*>` writes an extra compiled view per use and slows cold loads.
+- Change `DocumentTotals.php` and `document-totals.js` together; both read `tests/fixtures/document-totals.json`.
+
+## Differences from the starter
 
 - Default panes are People and Calendar (specification), not Users and Clients.
 - "Tasks list" added to the module rail (specification).
-- Header adds active-event context, fullscreen, user name and sign out.
-- No sample data or "DEMO" badge; Event Pulse shows no readiness figure.
+- Header adds the active-event selector, fullscreen, user name and sign out.
+- People shows the team with tasks in the event and the client's contacts.
+- No sample data or "DEMO" badge.
 - Mission Notes and Checkpoint widgets, minimize, and keyboard movement added.
 - One widget of each type, not unlimited duplicates.
 - Selected states highlighted in the rail and dock.
@@ -79,6 +115,11 @@ and the document template (Phase 5).
 
 ## Not done
 
-- Roles and permissions, password reset, profile management.
-- Server-side saving of widget layout.
+- Password reset, email invitations and profile management. Administrators set passwords.
+- Pagination: lists load every record.
+- File uploads, exports other than printing, and email sending.
+- Widget layout is saved per account, not per event.
+- Single records are deleted behind the browser's own confirm box, not the ORBIT dialog.
+- A soft-deleted user's email address stays taken.
+- If a board or pipeline move fails offline, the card's menu keeps the attempted value (the error says it was not saved).
 - Widths below 1024px are not designed or checked.
