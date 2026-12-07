@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+@source not '../../design-reference';
+
+/* The only place Premium V4 colours are defined. */
+@theme {
+    --color-outer: #E9EDF3;
+    --color-canvas: #FAFBFC;
+    --color-navy: #17263E;
+    --color-gold: #E9AD52;
+    --color-gold-muted: #A8752E;
+    --color-gold-text: #97641C;
+    --color-gold-pale: #FFF1DA;
+    --color-gold-wash: #FFF3DE;
+    --color-signal: #39BFC7;
+    --color-line: #E3E8EF;
+    --color-ink: #243247;
+
+    --radius-shell: 26px;
+    --radius-card: 20px;
+    --radius-widget: 19px;
+}
+
+@layer base {
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
