@@ -32,6 +32,17 @@ return [
         'checkpoint' => 'Checkpoint',
     ],
 
+    // Activity timeline types and their icons.
+    'activity_types' => [
+        'Call' => 'phone',
+        'Email' => 'mail',
+        'Meeting' => 'users',
+        'Proposal' => 'file-text',
+        'Note' => 'sticky-note',
+        'Follow-up' => 'bell',
+        'Status change' => 'refresh-cw',
+    ],
+
     // Spec default: People on the left, Calendar on the right, 60:40.
     'default_panes' => ['left' => 'people', 'right' => 'calendar'],
 

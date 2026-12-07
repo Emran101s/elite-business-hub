@@ -1,0 +1,11 @@
+@props(['id', 'statuses'])
+{{-- Works with the dataTable component. Changing either field drops hidden rows from the selection. --}}
+<div {{ $attributes->class('flex flex-wrap gap-2') }}>
+    <x-ui.field label="Search records" :for="$id.'-search'" hide-label class="min-w-32 flex-1">
+        <x-ui.input :id="$id.'-search'" type="search" placeholder="Search records" x-model="table.search" @input="prune()" />
+    </x-ui.field>
+    <x-ui.field label="Filter by status" :for="$id.'-filter'" hide-label class="w-36">
+        <x-ui.select :id="$id.'-filter'" :options="['All', ...$statuses]" x-model="table.filter" @change="prune()" />
+    </x-ui.field>
+    {{ $slot }}
+</div>

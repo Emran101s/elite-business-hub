@@ -7,14 +7,18 @@
     </div>
 
     <div class="min-h-0 flex-1">
-        @foreach (config('orbit.modules') as $key => $module)
+        @foreach (\App\Support\ModuleRegistry::all() as $key => $module)
             <article class="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-sm"
                      x-show="panes.{{ $side }} === '{{ $key }}'" x-cloak data-module="{{ $key }}">
                 <x-ui.dark-card-header>{{ $module['label'] }}</x-ui.dark-card-header>
                 <div class="flex min-h-0 flex-1 flex-col overflow-auto">
-                    <x-ui.empty-state class="my-auto" :icon="$module['icon']" title="Nothing here yet">
-                        {{ $module['summary'] }}
-                    </x-ui.empty-state>
+                    @if ($key === 'gallery')
+                        @include('gallery.index', ['side' => $side])
+                    @else
+                        <x-ui.empty-state class="my-auto" :icon="$module['icon']" title="Nothing here yet">
+                            {{ $module['summary'] }}
+                        </x-ui.empty-state>
+                    @endif
                 </div>
             </article>
         @endforeach

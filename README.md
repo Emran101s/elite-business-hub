@@ -38,10 +38,26 @@ were not available, so parity with V4 has **not** been verified.
 | Floating widgets | `components/shell/floating-widget`, `widget-layer`, `widget-launcher` | add, drag, arrow keys, minimize, close, stacking | browser check, `npm test` |
 | Empty state, dark header | `components/ui/` | shared by all modules | `ShellTest` |
 | Layout and module state | `resources/js/workspace.js`, `shell.js` | held outside panes | `npm test` |
-| Selection rules | `resources/js/selection.js` | bulk actions reach visible rows only | `npm test`; no list uses it yet |
+| Selection rules | `resources/js/selection.js` | bulk actions reach visible rows only | `npm test`, browser check in gallery |
+| Component gallery | `resources/views/gallery/index.blade.php` | local development only | `ComponentGalleryTest` |
 | Sign-in | `app/Http/Controllers/Auth/`, `app/Http/Requests/Auth/` | throttled, no public registration | `ShellTest` |
 
 Layout, widget positions and Mission Notes are saved in the browser (per user), not on the server.
+
+## Phase 2: shared components
+
+Approved by Emran on 2026-12-07.
+
+In `resources/views/components/ui/`: button, field, input, select, status-badge, metric-card,
+search-filter-bar, data-table, bulk-action-bar, confirm-dialog, record-inspector,
+activity-timeline, loading-state, empty-state. List behaviour is in `resources/js/data-table.js`
+and `table.js`.
+
+Review them in the **Components** module (last icon in the rail). It appears only when
+`APP_ENV=local`, uses placeholder rows and saves nothing.
+
+Not covered yet: server persistence, server-side validation and permissions, pagination,
+and the document template (Phase 5).
 
 ## Rules for later phases
 

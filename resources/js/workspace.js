@@ -90,14 +90,13 @@ export function swapPanes(panes) {
  * modules and come back without losing edits, and two panes see the same data.
  */
 export function createModuleStore() {
-    const states = {};
-
     return {
-        states,
+        states: {},
+        // Read through `this`, so a reactive wrapper around the store sees every access.
         for(module, initial = () => ({})) {
-            states[module] ??= initial();
+            this.states[module] ??= initial();
 
-            return states[module];
+            return this.states[module];
         },
     };
 }

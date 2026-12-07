@@ -1,6 +1,6 @@
 @php($config = [
     'userId' => auth()->id(),
-    'modules' => config('orbit.modules'),
+    'modules' => \App\Support\ModuleRegistry::all(),
     'widgets' => config('orbit.widgets'),
     'defaultPanes' => config('orbit.default_panes'),
 ])
