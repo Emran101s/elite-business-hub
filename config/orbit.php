@@ -43,6 +43,15 @@ return [
         'Status change' => 'refresh-cw',
     ],
 
+    // Shown on printed invoices and sales orders. Nothing is invented when these are empty.
+    'company' => [
+        'name' => env('ORBIT_COMPANY_NAME'),
+        'address' => env('ORBIT_COMPANY_ADDRESS'),
+        'email' => env('ORBIT_COMPANY_EMAIL'),
+        'phone' => env('ORBIT_COMPANY_PHONE'),
+        'tax_number' => env('ORBIT_COMPANY_TAX_NUMBER'),
+    ],
+
     // Spec default: People on the left, Calendar on the right, 60:40.
     'default_panes' => ['left' => 'people', 'right' => 'calendar'],
 

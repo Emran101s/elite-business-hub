@@ -35,6 +35,12 @@ abstract class ResourceController extends Controller
     /** @return array<string, mixed> */
     abstract protected function present(Model $record): array;
 
+    /** @return array<string, string> Readable names for validation messages. */
+    protected function attributeNames(): array
+    {
+        return [];
+    }
+
     protected function query(): Builder
     {
         return $this->model::query();
@@ -60,7 +66,7 @@ abstract class ResourceController extends Controller
     public function store(Request $request): JsonResponse
     {
         Gate::authorize($this->writeAbility);
-        $data = Validator::make($request->all(), $this->rules(null))->validate();
+        $data = Validator::make($request->all(), $this->rules(null), attributes: $this->attributeNames())->validate();
 
         $record = DB::transaction(function () use ($data): Model {
             $record = new $this->model;
@@ -134,6 +140,6 @@ abstract class ResourceController extends Controller
     {
         $merged = array_merge($this->present($record), $input);
 
-        $this->persist($record, Validator::make($merged, $this->rules($record))->validate());
+        $this->persist($record, Validator::make($merged, $this->rules($record), attributes: $this->attributeNames())->validate());
     }
 }

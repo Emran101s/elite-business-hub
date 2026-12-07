@@ -1,0 +1,27 @@
+[
+    {
+        "name": "no tax unless one is entered",
+        "line": { "quantity": "2", "rate": "100", "taxes": [] },
+        "expected": { "amount_fils": 200000, "tax_amounts": [], "tax_fils": 0, "total_fils": 200000 }
+    },
+    {
+        "name": "amount and tax each round half up",
+        "line": { "quantity": "0.5", "rate": "0.001", "taxes": [{ "name": "A", "rate": "50", "compound": false }] },
+        "expected": { "amount_fils": 1, "tax_amounts": [1], "tax_fils": 1, "total_fils": 2 }
+    },
+    {
+        "name": "simple taxes use the line amount",
+        "line": { "quantity": "1", "rate": "1000", "taxes": [{ "name": "A", "rate": "10", "compound": false }, { "name": "B", "rate": "5", "compound": false }] },
+        "expected": { "amount_fils": 1000000, "tax_amounts": [100000, 50000], "tax_fils": 150000, "total_fils": 1150000 }
+    },
+    {
+        "name": "a compound tax includes the taxes before it",
+        "line": { "quantity": "1", "rate": "1000", "taxes": [{ "name": "A", "rate": "10", "compound": false }, { "name": "B", "rate": "5", "compound": true }] },
+        "expected": { "amount_fils": 1000000, "tax_amounts": [100000, 55000], "tax_fils": 155000, "total_fils": 1155000 }
+    },
+    {
+        "name": "large lines stay exact",
+        "line": { "quantity": "999999.999", "rate": "9999.999", "taxes": [{ "name": "A", "rate": "12.5", "compound": false }] },
+        "expected": { "amount_fils": 9999998990000, "tax_amounts": [1249999873750], "tax_fils": 1249999873750, "total_fils": 11249998863750 }
+    }
+]

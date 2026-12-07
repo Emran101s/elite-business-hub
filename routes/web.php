@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\DocumentPrintController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function () {
         return view('dashboard');
     })->name('dashboard');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+    Route::get('/documents/{document}/print', DocumentPrintController::class)->whereNumber('document')->name('documents.print');
 
     // Same-origin JSON endpoints for the workspace: session authentication and CSRF apply.
     Route::prefix('api')->group(function () {
@@ -36,6 +38,7 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function () {
             'tasks' => Api\TaskController::class,
             'calendar' => Api\CalendarController::class,
             'opportunities' => Api\OpportunityController::class,
+            'documents' => Api\DocumentController::class,
         ];
 
         foreach ($resources as $name => $controller) {
