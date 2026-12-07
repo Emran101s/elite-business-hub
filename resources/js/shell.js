@@ -1,3 +1,4 @@
+import { api } from './api';
 import { clampPosition, clampRatio, createModuleStore, defaultLayout, restoreLayout, swapPanes } from './workspace';
 
 /** Follow a pointer drag until it is released or cancelled. */
@@ -18,13 +19,15 @@ export default (config) => ({
     moduleStore: createModuleStore(),
     menuOpen: false,
     fullscreen: false,
+    saveTimer: null,
     storageKey: `orbit.layout.v1.${config.userId}`,
 
     init() {
-        let raw = null;
+        // The account copy wins; the browser copy covers an account with none yet.
+        let raw = config.savedLayout ? JSON.stringify(config.savedLayout) : null;
 
         try {
-            raw = localStorage.getItem(this.storageKey);
+            raw ??= localStorage.getItem(this.storageKey);
         } catch {
             // Storage can be blocked; the default layout still works.
         }
@@ -41,15 +44,25 @@ export default (config) => ({
             } catch {
                 // Not persisted; nothing else depends on it.
             }
+
+            clearTimeout(this.saveTimer);
+            this.saveTimer = setTimeout(() => api('PUT', '/api/layout', { layout: value }).catch(() => {}), 800);
         });
+
+        this.$store.data.load('events');
+        this.$store.data.load('tasks');
 
         this.$nextTick(() => this.fitWidgets());
     },
 
     snapshot() {
-        const { panes, split, ratio, active, widgets, notes } = this;
+        const { panes, split, ratio, active, widgets, notes, activeEventId } = this;
 
-        return JSON.stringify({ panes, split, ratio, active, widgets, notes });
+        return JSON.stringify({ panes, split, ratio, active, widgets, notes, activeEventId });
+    },
+
+    get activeEvent() {
+        return this.$store.data.rows('events').find((event) => event.id === this.activeEventId) ?? null;
     },
 
     // Panes

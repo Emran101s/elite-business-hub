@@ -1,11 +1,7 @@
 <header class="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-white px-6">
     <x-ui.brand />
 
-    <div class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-xs">
-        <span class="size-2 shrink-0 rounded-full bg-slate-300" aria-hidden="true"></span>
-        <span class="text-slate-500">Active event</span>
-        <strong class="truncate">No event selected</strong>
-    </div>
+    <x-shell.event-switcher />
 
     <div class="flex items-center gap-3">
         <span class="rounded-full bg-gold-wash px-3 py-2 text-xs text-gold-text">PREMIUM / V4</span>

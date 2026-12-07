@@ -32,13 +32,22 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $credentials = [
+            ...$this->only('email', 'password'),
+            fn ($query) => $query->where('status', '!=', 'Inactive'),
+        ];
+
+        if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        if (Auth::user()->status === 'Invited') {
+            Auth::user()->update(['status' => 'Active']);
+        }
     }
 
     private function ensureIsNotRateLimited(): void

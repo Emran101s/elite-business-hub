@@ -33,6 +33,7 @@ export function defaultLayout(defaultPanes) {
         active: 'left',
         widgets: DEFAULT_WIDGETS.map((item, index) => widget(item, index + 1)),
         notes: '',
+        activeEventId: null,
     };
 }
 
@@ -57,6 +58,7 @@ export function restoreLayout(raw, { defaultPanes, modules, widgetTypes }) {
     if (Number.isFinite(saved.ratio)) layout.ratio = clampRatio(saved.ratio);
     if (saved.active === 'left' || saved.active === 'right') layout.active = saved.active;
     if (typeof saved.notes === 'string') layout.notes = saved.notes;
+    if (Number.isInteger(saved.activeEventId)) layout.activeEventId = saved.activeEventId;
 
     if (Array.isArray(saved.widgets)) {
         const seen = new Set();

@@ -1,4 +1,4 @@
-@props(['caption', 'columns'])
+@props(['caption', 'columns', 'titleKey' => 'name'])
 {{--
     Works with the dataTable component. Each column: key, label, and optionally
     badge (render as a status badge) and detail (a second key shown under the value).
@@ -29,7 +29,7 @@
             <template x-for="row in visible" :key="row.id">
                 <tr class="border-t border-line hover:bg-canvas" :class="table.selected.includes(row.id) && 'bg-gold-wash/50'">
                     <td class="p-3">
-                        <input type="checkbox" class="accent-navy" :aria-label="`Select ${row.name}`"
+                        <input type="checkbox" class="accent-navy" :aria-label="'Select ' + row.{{ $titleKey }}"
                                :checked="table.selected.includes(row.id)" @change="toggle(row.id)">
                     </td>
                     @foreach ($columns as $column)
@@ -39,7 +39,7 @@
                             @elseif ($column['detail'] ?? false)
                                 <span class="flex items-center gap-2">
                                     <span class="grid size-8 shrink-0 place-items-center rounded-full bg-gold-pale font-semibold text-gold-muted" aria-hidden="true"
-                                          x-text="row.{{ $column['key'] }}.split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase()"></span>
+                                          x-text="String(row.{{ $column['key'] }}).split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase()"></span>
                                     <span class="min-w-0">
                                         <span class="block font-semibold" dir="auto" x-text="row.{{ $column['key'] }}"></span>
                                         <span class="block text-slate-500" x-text="row.{{ $column['detail'] }}"></span>
@@ -47,11 +47,14 @@
                                 </span>
                             @else
                                 <span dir="auto" x-text="row.{{ $column['key'] }}"></span>
+                                @if ($column['under'] ?? false)
+                                    <span class="block text-slate-500" x-text="row.{{ $column['under'] }}"></span>
+                                @endif
                             @endif
                         </td>
                     @endforeach
                     <td class="p-3 text-right">
-                        <x-ui.button @click="inspect(row.id)" x-bind:aria-label="`View ${row.name}`">View</x-ui.button>
+                        <x-ui.button @click="inspect(row.id)" x-bind:aria-label="'View ' + row.{{ $titleKey }}">View</x-ui.button>
                     </td>
                 </tr>
             </template>

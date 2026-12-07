@@ -3,6 +3,7 @@
     'modules' => \App\Support\ModuleRegistry::all(),
     'widgets' => config('orbit.widgets'),
     'defaultPanes' => config('orbit.default_panes'),
+    'savedLayout' => auth()->user()->layout,
 ])
 <x-layouts.base title="Control room">
     <div class="min-h-screen p-3" x-data="orbitShell({{ Js::from($config) }})"

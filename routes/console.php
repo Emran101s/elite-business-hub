@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 
+use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\password;
 use function Laravel\Prompts\text;
 
@@ -29,6 +30,9 @@ Artisan::command('orbit:create-user', function () {
 
         return 1;
     }
+
+    $hasAdmin = User::where('role', 'admin')->where('status', '!=', 'Inactive')->exists();
+    $data['role'] = confirm('Is this account an Administrator?', default: ! $hasAdmin) ? 'admin' : 'staff';
 
     User::create($data);
     $this->info('Account created.');

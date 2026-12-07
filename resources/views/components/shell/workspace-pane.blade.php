@@ -14,6 +14,8 @@
                 <div class="flex min-h-0 flex-1 flex-col overflow-auto">
                     @if ($key === 'gallery')
                         @include('gallery.index', ['side' => $side])
+                    @elseif (view()->exists("modules.$key"))
+                        @include("modules.$key", ['side' => $side, 'moduleKey' => $key])
                     @else
                         <x-ui.empty-state class="my-auto" :icon="$module['icon']" title="Nothing here yet">
                             {{ $module['summary'] }}
