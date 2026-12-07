@@ -1,4 +1,6 @@
 import { api } from './api';
+import { formatDate, today } from './dates';
+import { eventMetrics } from './insights';
 import { clampPosition, clampRatio, createModuleStore, defaultLayout, restoreLayout, swapPanes } from './workspace';
 
 /** Follow a pointer drag until it is released or cancelled. */
@@ -64,6 +66,13 @@ export default (config) => ({
     get activeEvent() {
         return this.$store.data.rows('events').find((event) => event.id === this.activeEventId) ?? null;
     },
+
+    /** Figures for the Event Pulse and Checkpoint widgets. */
+    get pulse() {
+        return eventMetrics(this.$store.data.rows('tasks').filter((task) => task.event_id === this.activeEventId), today());
+    },
+
+    formatDate,
 
     // Panes
     open(module) {

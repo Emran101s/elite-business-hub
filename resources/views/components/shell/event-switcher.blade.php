@@ -25,10 +25,10 @@
         </template>
     </select>
     <button type="button" class="p-1" x-show="activeEvent" x-cloak @click="inspect(activeEventId)" aria-label="Edit active event" title="Edit event">
-        <x-lucide-pencil class="size-3.5" aria-hidden="true" />
+        {{ svg('lucide-pencil', 'size-3.5', ['aria-hidden' => 'true']) }}
     </button>
     <button type="button" class="p-1 text-gold-muted" @click="openCreate()" aria-label="New event" title="New event">
-        <x-lucide-plus class="size-4" aria-hidden="true" />
+        {{ svg('lucide-plus', 'size-4', ['aria-hidden' => 'true']) }}
     </button>
 
     <x-ui.record-inspector id="event-inspector" eyebrow="ORBIT / EVENT" x-ref="inspector" @close="inspectedId = null">

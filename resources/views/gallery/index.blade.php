@@ -37,7 +37,7 @@
 
     <x-ui.search-filter-bar :$id :$statuses>
         <x-ui.button variant="primary" @click="addRow()">
-            <x-lucide-plus class="size-3.5" aria-hidden="true" /> Add example
+            {{ svg('lucide-plus', 'size-3.5', ['aria-hidden' => 'true']) }} Add example
         </x-ui.button>
     </x-ui.search-filter-bar>
 

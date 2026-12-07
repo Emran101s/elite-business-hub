@@ -11,7 +11,15 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', EnsureAccountIsActive::class])->group(function () {
-    Route::view('/', 'dashboard')->name('dashboard');
+    Route::get('/', function () {
+        // The first render after a view change can pass PHP's 30 second limit on Windows,
+        // where each freshly compiled view is slow to read the first time.
+        if (app()->isLocal()) {
+            set_time_limit(120);
+        }
+
+        return view('dashboard');
+    })->name('dashboard');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 
     // Same-origin JSON endpoints for the workspace: session authentication and CSRF apply.
@@ -25,6 +33,9 @@ Route::middleware(['auth', EnsureAccountIsActive::class])->group(function () {
             'clients' => Api\ClientController::class,
             'contacts' => Api\ContactController::class,
             'events' => Api\EventController::class,
+            'tasks' => Api\TaskController::class,
+            'calendar' => Api\CalendarController::class,
+            'opportunities' => Api\OpportunityController::class,
         ];
 
         foreach ($resources as $name => $controller) {

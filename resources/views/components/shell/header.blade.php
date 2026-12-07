@@ -9,8 +9,8 @@
         <button type="button" class="rounded-xl border border-line p-2 hover:bg-gold-pale"
                 @click="toggleFullscreen()" :aria-label="fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
                 :title="fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'">
-            <x-lucide-maximize class="size-4" x-show="!fullscreen" aria-hidden="true" />
-            <x-lucide-minimize class="size-4" x-show="fullscreen" x-cloak aria-hidden="true" />
+            {{ svg('lucide-maximize', 'size-4', ['x-show' => '!fullscreen', 'aria-hidden' => 'true']) }}
+            {{ svg('lucide-minimize', 'size-4', ['x-show' => 'fullscreen', 'x-cloak' => 'x-cloak', 'aria-hidden' => 'true']) }}
         </button>
 
         <span class="hidden max-w-40 truncate text-xs font-semibold lg:block" dir="auto">{{ auth()->user()->name }}</span>
@@ -18,7 +18,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="rounded-xl border border-line p-2 hover:bg-gold-pale" aria-label="Sign out" title="Sign out">
-                <x-lucide-log-out class="size-4" aria-hidden="true" />
+                {{ svg('lucide-log-out', 'size-4', ['aria-hidden' => 'true']) }}
             </button>
         </form>
     </div>

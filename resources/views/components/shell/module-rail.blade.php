@@ -4,7 +4,7 @@
                 :class="isOpen('{{ $key }}') && 'bg-gold-pale text-gold-muted ring-1 ring-gold'"
                 :aria-pressed="isOpen('{{ $key }}')" @click="open('{{ $key }}')"
                 title="{{ $module['label'] }}" aria-label="{{ $module['label'] }}">
-            <x-dynamic-component :component="'lucide-'.$module['icon']" class="size-5" aria-hidden="true" />
+            {{ svg('lucide-'.$module['icon'], 'size-5', ['aria-hidden' => 'true']) }}
         </button>
     @endforeach
 </nav>

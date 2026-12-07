@@ -10,7 +10,7 @@
                 <div class="flex items-center gap-2 font-bold">
                     <span class="text-gold-muted" aria-hidden="true">
                         @foreach ($types as $type => $icon)
-                            <x-dynamic-component :component="'lucide-'.$icon" class="size-3.5" x-show="entry.type === '{{ $type }}'" />
+                            {{ svg('lucide-'.$icon, 'size-3.5', ['x-show' => 'entry.type === \''.$type.'\'']) }}
                         @endforeach
                     </span>
                     <span x-text="entry.type"></span>

@@ -1,0 +1,58 @@
+@php($id = "timeline-$side")
+<div class="@container p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('timeline')) }})">
+    <x-ui.needs-event>
+        <x-ui.source-status />
+        <div class="flex flex-wrap items-center gap-2">
+            <x-ui.button @click="pan(-7)" aria-label="Earlier">{{ svg('lucide-chevron-left', 'size-3.5', ['aria-hidden' => 'true']) }}</x-ui.button>
+            <x-ui.button @click="showToday()">Today</x-ui.button>
+            <x-ui.button @click="pan(7)" aria-label="Later">{{ svg('lucide-chevron-right', 'size-3.5', ['aria-hidden' => 'true']) }}</x-ui.button>
+            <x-ui.button @click="zoom(-1)" aria-label="Zoom out">{{ svg('lucide-zoom-out', 'size-3.5', ['aria-hidden' => 'true']) }}</x-ui.button>
+            <x-ui.button @click="zoom(1)" aria-label="Zoom in">{{ svg('lucide-zoom-in', 'size-3.5', ['aria-hidden' => 'true']) }}</x-ui.button>
+            <x-ui.button variant="primary" class="ml-auto" @click="openCreate()">{{ svg('lucide-plus', 'size-3.5', ['aria-hidden' => 'true']) }} New task</x-ui.button>
+        </div>
+
+        <div class="flex overflow-hidden rounded-[16px] border border-line text-xs" x-show="gantt.rows.length">
+            <div class="w-40 shrink-0 border-r border-line bg-canvas">
+                <div class="flex h-10 items-center bg-navy px-3 font-semibold text-white">Workstream / task</div>
+                <template x-for="row in gantt.rows" :key="row.task.id">
+                    <button type="button" class="block h-8 w-full truncate border-b border-line px-3 text-left" @click="inspect(row.task.id)">
+                        <span class="text-slate-500" x-show="row.task.stream" x-text="row.task.stream + ' · '"></span><span x-text="row.task.title"></span>
+                    </button>
+                </template>
+            </div>
+            <div class="min-w-0 flex-1 overflow-x-auto" x-ref="chart" tabindex="0" aria-label="Timeline chart">
+                <div class="relative" :style="`width: ${gantt.width}px`">
+                    <div class="flex h-10 bg-navy text-white">
+                        <template x-for="day in gantt.days" :key="day">
+                            <div class="shrink-0 overflow-hidden text-center text-[10px] leading-5" :style="`width: ${dayWidth}px`">
+                                <div class="text-gold" x-text="dayLabel(day) === '1' || day === gantt.days[0] ? monthLabel(day) : '&nbsp;'"></div>
+                                <div x-text="dayLabel(day)"></div>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="relative" :style="`height: ${gantt.height}px`">
+                        <div class="absolute inset-y-0 w-px bg-signal" :style="`left: ${gantt.todayX}px`" aria-hidden="true"></div>
+                        <svg class="pointer-events-none absolute inset-0" :width="gantt.width" :height="gantt.height" aria-hidden="true"
+                             x-html="gantt.links.map((l) => `<path d='M${l.x1} ${l.y1} H${l.x1 + 6} V${l.y2} H${l.x2}' fill='none' stroke='#A8752E' stroke-width='1.5'/>`).join('')"></svg>
+                        <template x-for="row in gantt.rows" :key="row.task.id">
+                            <button type="button" class="absolute h-4"
+                                    :class="row.task.is_milestone ? 'rotate-45 scale-75 rounded-sm' : 'rounded-full'"
+                                    :style="`left: ${row.x}px; top: ${row.y + 8}px; width: ${row.task.is_milestone ? 16 : row.width}px; background: ${colour(row.task)}; opacity: ${row.task.status === 'Done' ? 0.45 : 1}`"
+                                    :aria-label="`${row.task.title}, ${row.task.status}${row.task.due ? ', due ' + row.task.due : ''}`" :title="row.task.title"
+                                    @click="inspect(row.task.id)"></button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <x-ui.empty-state icon="clock-3" title="Nothing scheduled" x-show="!gantt.rows.length && !source.loading">
+            Give tasks a start or due date to place them on the timeline.
+        </x-ui.empty-state>
+        <p class="text-xs text-slate-500" x-show="gantt.unscheduled.length">
+            <span x-text="gantt.unscheduled.length"></span> task(s) without dates are not shown.
+        </p>
+    </x-ui.needs-event>
+
+    <x-ui.task-editor :$id />
+</div>

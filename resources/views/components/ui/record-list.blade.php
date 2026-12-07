@@ -8,7 +8,7 @@
 <x-ui.search-filter-bar :$id :$statuses>
     @if ($canWrite)
         <x-ui.button variant="primary" @click="openCreate()">
-            <x-lucide-plus class="size-3.5" aria-hidden="true" /> {{ $addLabel }}
+            {{ svg('lucide-plus', 'size-3.5', ['aria-hidden' => 'true']) }} {{ $addLabel }}
         </x-ui.button>
     @endif
 </x-ui.search-filter-bar>

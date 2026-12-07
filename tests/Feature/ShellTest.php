@@ -77,7 +77,7 @@ class ShellTest extends TestCase
 
         $response->assertSee('PREMIUM / V4')
             ->assertSee('No event selected')
-            ->assertSee('Nothing here yet');
+            ->assertSee('No active event');
     }
 
     public function test_seeding_adds_no_data(): void

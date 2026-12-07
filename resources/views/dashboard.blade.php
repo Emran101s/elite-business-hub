@@ -19,10 +19,10 @@
                         <h1 class="text-3xl font-semibold">Landscape canvas<span class="text-gold">.</span></h1>
                         <div class="flex gap-2">
                             <button type="button" class="rounded-xl border border-line p-2 hover:bg-gold-pale" @click="toggleSplit()" :aria-pressed="split" title="Toggle split" aria-label="Toggle split view">
-                                <x-lucide-columns-2 class="size-[18px]" aria-hidden="true" />
+                                {{ svg('lucide-columns-2', 'size-[18px]', ['aria-hidden' => 'true']) }}
                             </button>
                             <button type="button" class="rounded-xl border border-line p-2 hover:bg-gold-pale" @click="swap()" title="Swap" aria-label="Swap panes">
-                                <x-lucide-arrow-left-right class="size-[18px]" aria-hidden="true" />
+                                {{ svg('lucide-arrow-left-right', 'size-[18px]', ['aria-hidden' => 'true']) }}
                             </button>
                             <button type="button" class="rounded-xl border border-line px-3 text-xs hover:bg-gold-pale" @click="setRatio(50)">50:50</button>
                         </div>

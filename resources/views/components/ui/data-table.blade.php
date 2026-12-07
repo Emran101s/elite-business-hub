@@ -17,8 +17,8 @@
                     <th class="p-3" :aria-sort="ariaSort('{{ $column['key'] }}')">
                         <button type="button" class="inline-flex items-center gap-1 font-semibold tracking-wide uppercase" @click="sortBy('{{ $column['key'] }}')">
                             {{ $column['label'] }}
-                            <x-lucide-arrow-up class="size-3" aria-hidden="true" x-show="ariaSort('{{ $column['key'] }}') === 'ascending'" />
-                            <x-lucide-arrow-down class="size-3" aria-hidden="true" x-show="ariaSort('{{ $column['key'] }}') === 'descending'" />
+                            {{ svg('lucide-arrow-up', 'size-3', ['aria-hidden' => 'true', 'x-show' => 'ariaSort(\''.$column['key'].'\') === \'ascending\'']) }}
+                            {{ svg('lucide-arrow-down', 'size-3', ['aria-hidden' => 'true', 'x-show' => 'ariaSort(\''.$column['key'].'\') === \'descending\'']) }}
                         </button>
                     </th>
                 @endforeach

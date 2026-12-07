@@ -7,7 +7,7 @@
             <span id="{{ $id }}-title" dir="auto">{{ $title }}</span>
             <x-slot:actions>
                 <button type="button" class="p-1 text-white" aria-label="Close panel" @click="$el.closest('dialog').close()">
-                    <x-lucide-x class="size-5" aria-hidden="true" />
+                    {{ svg('lucide-x', 'size-5', ['aria-hidden' => 'true']) }}
                 </button>
             </x-slot:actions>
         </x-ui.dark-card-header>
