@@ -13,7 +13,7 @@
     @endif
 </x-ui.search-filter-bar>
 
-<p class="rounded-xl bg-rose-50 p-3 text-xs text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
+<p class="rounded-xl bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
 
 @if ($canWrite || $canDelete)
     <x-ui.bulk-action-bar>
@@ -24,7 +24,7 @@
     </x-ui.bulk-action-bar>
 @endif
 
-<x-ui.data-table :caption="ucfirst($noun).' records'" :$columns :$titleKey class="rounded-2xl border border-line bg-white"
+<x-ui.data-table :caption="ucfirst($noun).' records'" :$columns :$titleKey class="rounded-2xl bg-white shadow-soft"
                  x-show="rows.length" x-cloak />
 
 <x-ui.empty-state :icon="$emptyIcon" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading && !source.error" x-cloak>

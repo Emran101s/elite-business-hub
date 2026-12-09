@@ -11,6 +11,6 @@
                 </button>
             </x-slot:actions>
         </x-ui.card-header>
-        <div class="flex-1 p-5">{{ $slot }}</div>
+        <div class="flex-1 bg-canvas p-6">{{ $slot }}</div>
     </div>
 </dialog>

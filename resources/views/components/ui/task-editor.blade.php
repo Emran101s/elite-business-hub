@@ -22,7 +22,7 @@
         @endcan
     </x-ui.record-form>
     <x-ui.field label="Depends on (save to apply)" :for="$id.'-depends'" error="errors.depends_on_id" class="mt-3">
-        <select id="{{ $id }}-depends" class="w-full rounded-xl border border-line bg-white px-3 py-2 text-xs" @change="draft.depends_on_id = Number($event.target.value) || null">
+        <select id="{{ $id }}-depends" class="control" @change="draft.depends_on_id = Number($event.target.value) || null">
             <option value="" :selected="!draft.depends_on_id">Nothing</option>
             <template x-for="task in otherTasks" :key="task.id">
                 <option :value="task.id" :selected="task.id === draft.depends_on_id" x-text="task.title"></option>

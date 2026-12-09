@@ -11,7 +11,7 @@
                     <div>
                         <label for="email" class="mb-1 block text-xs font-semibold">Email</label>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                               class="w-full rounded-xl border border-line bg-canvas px-3 py-2.5" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                               class="control !py-3" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                         @error('email')
                             <p id="email-error" class="mt-1 text-xs text-rose-700" role="alert">{{ $message }}</p>
                         @enderror
@@ -20,7 +20,7 @@
                     <div>
                         <label for="password" class="mb-1 block text-xs font-semibold">Password</label>
                         <input id="password" name="password" type="password" required autocomplete="current-password"
-                               class="w-full rounded-xl border border-line bg-canvas px-3 py-2.5">
+                               class="control !py-3">
                         @error('password')
                             <p class="mt-1 text-xs text-rose-700" role="alert">{{ $message }}</p>
                         @enderror

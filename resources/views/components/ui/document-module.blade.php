@@ -30,7 +30,7 @@
         ['name' => 'due_on', 'label' => $type === 'invoice' ? 'Due date' : 'Delivery date', 'type' => 'date', 'half' => true],
         ['name' => 'terms', 'label' => 'Terms', 'type' => 'textarea'],
     ];
-    $input = 'w-full rounded-lg border border-line bg-white px-2 py-1.5';
+    $input = 'control !px-2.5 !py-1.5';
 @endphp
 <div class="@container space-y-4 p-4" x-data="documentView({{ Js::from($config) }})">
     <x-ui.source-status />
@@ -47,7 +47,7 @@
         </x-ui.bulk-action-bar>
     @endif
 
-    <x-ui.data-table :caption="$label.' list'" :$columns title-key="number" class="rounded-2xl border border-line bg-white" x-show="rows.length" />
+    <x-ui.data-table :caption="$label.' list'" :$columns title-key="number" class="rounded-2xl bg-white shadow-soft" x-show="rows.length" />
     <x-ui.empty-state :icon="config('orbit.modules.'.str_replace('_', '-', $type).'.icon')" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading">
         Use "New {{ $noun }}" to prepare the first one.
     </x-ui.empty-state>
@@ -71,7 +71,7 @@
                         <x-ui.field :label="$field['label']" :for="$id.'-'.$field['name']" :error="'errors.'.$field['name']"
                                     :class="($field['half'] ?? false) ? 'col-span-1' : 'col-span-2'">
                             @if ($field['type'] === 'lookup')
-                                <select id="{{ $id }}-{{ $field['name'] }}" class="w-full rounded-xl border border-line bg-white px-3 py-2 text-xs"
+                                <select id="{{ $id }}-{{ $field['name'] }}" class="control"
                                         @change="draft.{{ $field['name'] }} = Number($event.target.value) || null">
                                     <option value="" :selected="!draft.{{ $field['name'] }}">None</option>
                                     <template x-for="option in $store.data.rows('{{ $field['source'] }}')" :key="option.id">
@@ -92,23 +92,23 @@
                     <p class="text-slate-500">Amounts are in JOD. No tax is applied unless you add one; confirm rates with your accountant.</p>
 
                     <template x-for="(line, index) in draft.lines ?? []" :key="index">
-                        <div class="space-y-2 rounded-xl border border-line p-3">
+                        <div class="space-y-3 rounded-2xl bg-white p-4 shadow-soft">
                             <label class="block">
-                                <span class="font-semibold">Description</span>
+                                <span class="mb-1 block text-[11px] font-semibold text-slate-600">Description</span>
                                 <input type="text" dir="auto" class="{{ $input }}" x-model="line.description">
                             </label>
                             <div class="grid grid-cols-3 items-end gap-2">
-                                <label><span class="font-semibold">Quantity</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="line.quantity"></label>
-                                <label><span class="font-semibold">Rate</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="line.rate"></label>
+                                <label><span class="mb-1 block text-[11px] font-semibold text-slate-600">Quantity</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="line.quantity"></label>
+                                <label><span class="mb-1 block text-[11px] font-semibold text-slate-600">Rate</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="line.rate"></label>
                                 <div class="py-1.5 text-right">Line total <strong class="block" x-text="money(totalsOf(line).total_fils)"></strong></div>
                             </div>
 
                             <template x-for="(tax, position) in line.taxes" :key="position">
-                                <div class="flex flex-wrap items-end gap-2 rounded-lg bg-canvas p-2">
-                                    <label class="min-w-0 flex-1"><span>Tax name</span><input type="text" dir="auto" class="{{ $input }}" x-model="tax.name"></label>
-                                    <label class="w-20"><span>Rate %</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="tax.rate"></label>
+                                <div class="flex flex-wrap items-end gap-2 rounded-xl bg-canvas p-3">
+                                    <label class="min-w-0 flex-1"><span class="mb-1 block text-[11px] font-semibold text-slate-600">Tax name</span><input type="text" dir="auto" class="{{ $input }}" x-model="tax.name"></label>
+                                    <label class="w-20"><span class="mb-1 block text-[11px] font-semibold text-slate-600">Rate %</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="tax.rate"></label>
                                     <label class="flex items-center gap-1 py-1.5" title="Charge this tax on the amount plus the taxes above it">
-                                        <input type="checkbox" class="accent-accent" x-model="tax.compound"> Compound
+                                        <input type="checkbox" class="size-4 rounded accent-accent" x-model="tax.compound"> Compound
                                     </label>
                                     <button type="button" class="py-1.5 text-rose-700" x-show="editable" @click="line.taxes.splice(position, 1)">Remove tax</button>
                                 </div>
@@ -116,7 +116,7 @@
 
                             <p class="text-rose-700" role="alert" x-show="lineError(index)" x-text="lineError(index)"></p>
                             <div class="flex justify-between gap-2" x-show="editable">
-                                <button type="button" class="text-accent-strong" x-show="line.taxes.length < 3" @click="addTax(line)">Add tax</button>
+                                <button type="button" class="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent-text" x-show="line.taxes.length < 3" @click="addTax(line)">Add tax</button>
                                 <button type="button" class="ml-auto text-rose-700" @click="draft.lines.splice(index, 1)">Remove line</button>
                             </div>
                         </div>
@@ -141,7 +141,7 @@
                 <template x-for="status in nextStatuses" :key="status">
                     <x-ui.button x-bind:disabled="busy" @click="setStatus(status)"><span x-text="statusAction(status)"></span></x-ui.button>
                 </template>
-                <a class="rounded-xl border border-line px-3 py-2 text-xs font-semibold" x-show="inspectedId !== null" target="_blank" rel="noopener"
+                <a class="rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold transition-colors hover:bg-canvas" x-show="inspectedId !== null" target="_blank" rel="noopener"
                    :href="'/documents/' + inspectedId + '/print'">Print or save PDF</a>
                 @if ($canDelete)
                     <x-ui.button variant="danger" x-show="inspectedId !== null && editable"

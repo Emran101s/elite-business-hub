@@ -3,8 +3,8 @@
     Edits `draft` and shows `errors`. Field: name, label, type (text, email, password, number, date,
     time, select, lookup, textarea, checkbox). select takes options; lookup takes source and labelKey.
 --}}
-<form {{ $attributes->class('space-y-3') }} @submit.prevent="save()" novalidate>
-    <fieldset class="grid grid-cols-2 gap-3" @disabled(! $canWrite)>
+<form {{ $attributes->class('space-y-4') }} @submit.prevent="save()" novalidate>
+    <fieldset class="grid grid-cols-2 gap-4" @disabled(! $canWrite)>
         @foreach ($fields as $field)
             @php
                 $name = $field['name'];
@@ -13,8 +13,8 @@
                 $span = ($field['half'] ?? false) ? 'col-span-1' : 'col-span-2';
             @endphp
             @if ($type === 'checkbox')
-                <label class="{{ $span }} flex items-center gap-2 text-xs font-semibold">
-                    <input id="{{ $inputId }}" type="checkbox" class="accent-accent" x-model="draft.{{ $name }}">
+                <label class="{{ $span }} flex items-center gap-2.5 rounded-xl border border-line px-3.5 py-2.5 text-xs font-semibold">
+                    <input id="{{ $inputId }}" type="checkbox" class="size-4 rounded accent-accent" x-model="draft.{{ $name }}">
                     {{ $field['label'] }}
                 </label>
             @else
@@ -22,7 +22,7 @@
                     @if ($type === 'select')
                         <x-ui.select :id="$inputId" :options="$field['options']" x-model="draft.{{ $name }}" />
                     @elseif ($type === 'lookup')
-                        <select id="{{ $inputId }}" class="w-full rounded-xl border border-line bg-white px-3 py-2 text-xs"
+                        <select id="{{ $inputId }}" class="control"
                                 @change="draft.{{ $name }} = Number($event.target.value) || null">
                             <option value="" :selected="!draft.{{ $name }}">None</option>
                             <template x-for="option in $store.data.rows('{{ $field['source'] }}')" :key="option.id">
@@ -40,11 +40,11 @@
         @endforeach
     </fieldset>
 
-    <p class="text-xs text-rose-700" role="alert" x-show="notice" x-text="notice"></p>
-    <p class="text-xs text-emerald-800" role="status" x-show="saved">Saved.</p>
+    <p class="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700" role="alert" x-show="notice" x-text="notice"></p>
+    <p class="flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-700" role="status" x-show="saved" x-cloak>{{ svg('lucide-check', 'size-3.5', ['aria-hidden' => 'true']) }} Saved.</p>
 
     @if ($canWrite)
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 border-t border-line pt-4">
             <x-ui.button type="submit" variant="primary" x-bind:disabled="busy">{{ $submitLabel }}</x-ui.button>
             {{ $slot }}
         </div>
