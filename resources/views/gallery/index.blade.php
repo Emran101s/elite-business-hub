@@ -25,14 +25,15 @@
     ];
 @endphp
 <div class="@container space-y-4 p-4" x-data="dataTable({{ Js::from($table) }})">
-    <p class="rounded-xl bg-accent-wash px-3 py-2 text-xs text-accent-text">
-        <strong>Examples only.</strong> Placeholder content, local development only. Nothing is saved.
+    <p class="flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
+        {{ svg('lucide-info', 'size-4 shrink-0', ['aria-hidden' => 'true']) }}
+        <span><strong>Examples only.</strong> Placeholder content, local development only. Nothing is saved.</span>
     </p>
 
-    <div class="grid grid-cols-1 gap-2 @xs:grid-cols-3">
-        <x-ui.metric-card label="Total"><span x-text="table.rows.length"></span></x-ui.metric-card>
-        <x-ui.metric-card label="Active"><span x-text="count('Active')"></span></x-ui.metric-card>
-        <x-ui.metric-card label="Pending"><span x-text="count('Pending')"></span></x-ui.metric-card>
+    <div class="grid grid-cols-1 gap-3 @xs:grid-cols-3">
+        <x-ui.metric-card label="Total" icon="layers"><span x-text="table.rows.length"></span></x-ui.metric-card>
+        <x-ui.metric-card label="Active" icon="circle-check"><span x-text="count('Active')"></span></x-ui.metric-card>
+        <x-ui.metric-card label="Pending" icon="clock-3"><span x-text="count('Pending')"></span></x-ui.metric-card>
     </div>
 
     <x-ui.search-filter-bar :$id :$statuses>
@@ -47,10 +48,10 @@
         <x-ui.button variant="danger" @click="askDelete()">Delete</x-ui.button>
     </x-ui.bulk-action-bar>
 
-    <x-ui.data-table caption="Example records" :$columns class="rounded-2xl border border-line" />
+    <x-ui.data-table caption="Example records" :$columns class="rounded-2xl bg-white shadow-soft" />
 
-    <div class="rounded-2xl border border-line">
-        <h3 class="px-4 pt-3 text-xs font-semibold">Loading state</h3>
+    <div class="rounded-2xl bg-white pt-1 shadow-soft">
+        <h3 class="px-5 pt-4 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Loading state</h3>
         <x-ui.loading-state label="Example loading state" />
     </div>
 

@@ -34,12 +34,17 @@
 @endphp
 <div class="@container space-y-4 p-4" x-data="documentView({{ Js::from($config) }})">
     <x-ui.source-status />
+    <div class="grid grid-cols-1 gap-3 @xs:grid-cols-3">
+        <x-ui.metric-card label="{{ $label }}s" icon="files"><span x-text="rows.length"></span></x-ui.metric-card>
+        <x-ui.metric-card label="Drafts" icon="pencil-line"><span x-text="rows.filter((row) => row.status === 'Draft').length"></span></x-ui.metric-card>
+        <x-ui.metric-card label="{{ Document::TYPES[$type]['done'] }}" icon="circle-check"><span x-text="rows.filter((row) => row.status === '{{ Document::TYPES[$type]['done'] }}').length"></span></x-ui.metric-card>
+    </div>
     <x-ui.search-filter-bar :$id :$statuses>
         <x-ui.button variant="primary" @click="openCreate({ event_id: activeEventId, client_id: activeEvent?.client_id ?? null })">
             {{ svg('lucide-plus', 'size-3.5', ['aria-hidden' => 'true']) }} New {{ $noun }}
         </x-ui.button>
     </x-ui.search-filter-bar>
-    <p class="rounded-xl bg-rose-50 p-3 text-xs text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
+    <p class="rounded-2xl bg-rose-50 px-4 py-3 text-xs text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
 
     @if ($canDelete)
         <x-ui.bulk-action-bar>
@@ -60,8 +65,10 @@
     <x-ui.record-inspector :id="$id.'-inspector'" :eyebrow="'ORBIT / '.strtoupper($label)" class="!max-w-xl" x-ref="inspector" @close="inspectedId = null">
         <x-slot:title><span x-text="inspected ? inspected.number : 'New {{ $noun }}'"></span></x-slot:title>
 
-        <p class="mb-3 rounded-xl bg-accent-soft p-3 text-xs text-accent-text" x-show="!editable">
-            This {{ $noun }} is <span x-text="inspected?.status.toLowerCase()"></span> and can no longer be edited.
+        <p class="mb-3 flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-xs text-accent-text" x-show="!editable">
+            {{ svg('lucide-lock', 'size-4 shrink-0', ['aria-hidden' => 'true']) }}
+            <span>
+            This {{ $noun }} is <span x-text="inspected?.status.toLowerCase()"></span> and can no longer be edited.</span>
         </p>
 
         <form class="space-y-3" @submit.prevent="save()" novalidate>
@@ -88,7 +95,7 @@
                 </div>
 
                 <section class="space-y-2 text-xs" aria-label="Line items">
-                    <h4 class="text-sm font-semibold">Line items</h4>
+                    <h4 class="text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Line items</h4>
                     <p class="text-slate-500">Amounts are in JOD. No tax is applied unless you add one; confirm rates with your accountant.</p>
 
                     <template x-for="(line, index) in draft.lines ?? []" :key="index">
@@ -127,22 +134,22 @@
                 </section>
             </fieldset>
 
-            <dl class="ml-auto grid w-56 grid-cols-2 gap-y-1 text-right text-xs" aria-live="polite">
+            <dl class="ml-auto grid w-64 grid-cols-2 gap-y-1 rounded-2xl bg-white p-4 text-right text-xs shadow-soft" aria-live="polite">
                 <dt class="text-slate-500">Subtotal</dt><dd x-text="money(preview.subtotal_fils)"></dd>
                 <dt class="text-slate-500">Tax</dt><dd x-text="money(preview.tax_fils)"></dd>
-                <dt class="font-semibold">Total</dt><dd class="font-semibold" x-text="money(preview.total_fils)"></dd>
+                <dt class="mt-1 border-t-2 border-accent pt-2 text-sm font-extrabold">Total</dt><dd class="mt-1 border-t-2 border-accent pt-2 text-sm font-extrabold" x-text="money(preview.total_fils)"></dd>
             </dl>
 
-            <p class="text-xs text-rose-700" role="alert" x-show="notice" x-text="notice"></p>
-            <p class="text-xs text-emerald-800" role="status" x-show="saved">Saved.</p>
+            <p class="rounded-2xl bg-rose-50 px-4 py-3 text-xs text-rose-700" role="alert" x-show="notice" x-text="notice"></p>
+            <p class="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800" role="status" x-show="saved">Saved.</p>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2 border-t border-line pt-4">
                 <x-ui.button type="submit" variant="primary" x-show="editable" x-bind:disabled="busy">Save</x-ui.button>
                 <template x-for="status in nextStatuses" :key="status">
                     <x-ui.button x-bind:disabled="busy" @click="setStatus(status)"><span x-text="statusAction(status)"></span></x-ui.button>
                 </template>
-                <a class="rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold transition-colors hover:bg-canvas" x-show="inspectedId !== null" target="_blank" rel="noopener"
-                   :href="'/documents/' + inspectedId + '/print'">Print or save PDF</a>
+                <a class="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold transition-colors hover:bg-canvas" x-show="inspectedId !== null" target="_blank" rel="noopener"
+                   :href="'/documents/' + inspectedId + '/print'">{{ svg('lucide-printer', 'size-3.5', ['aria-hidden' => 'true']) }} Print or save PDF</a>
                 @if ($canDelete)
                     <x-ui.button variant="danger" x-show="inspectedId !== null && editable"
                                  @click="window.confirm('Delete this draft?') && removeOne()">Delete</x-ui.button>
