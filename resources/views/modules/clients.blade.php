@@ -34,19 +34,20 @@
 
         <div x-show="inspectedId !== null">
             <section class="mt-8" aria-label="Contacts">
-                <h4 class="mb-3 text-sm font-semibold">Contacts</h4>
+                <h4 class="mb-3 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Contacts</h4>
                 <ul class="space-y-2">
                     <template x-for="contact in contacts" :key="contact.id">
-                        <li class="flex items-start justify-between gap-2 rounded-xl border border-line p-3 text-xs">
-                            <div class="min-w-0">
-                                <div class="font-semibold" dir="auto" x-text="contact.name"></div>
+                        <li class="flex items-center justify-between gap-3 rounded-2xl bg-white p-3 text-xs shadow-soft">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-[11px] font-bold text-accent-strong" aria-hidden="true" x-text="String(contact.name).split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase()"></span>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-bold" dir="auto" x-text="contact.name"></div>
                                 <div class="text-slate-500" x-text="[contact.position, contact.email, contact.phone].filter(Boolean).join(' · ')"></div>
                             </div>
                             <div class="flex shrink-0 gap-2">
                                 <x-ui.status-badge data-tone="pending" x-show="contact.is_primary">Primary</x-ui.status-badge>
-                                <button type="button" class="text-accent-strong" x-show="!contact.is_primary" @click="makePrimary(contact.id)">Make primary</button>
+                                <button type="button" class="rounded-full bg-accent-soft px-2.5 py-1 font-semibold text-accent-text transition-colors hover:bg-accent-wash" x-show="!contact.is_primary" @click="makePrimary(contact.id)">Make primary</button>
                                 @if ($canDelete)
-                                    <button type="button" class="text-rose-700" @click="removeContact(contact.id)" :aria-label="'Remove ' + contact.name">Remove</button>
+                                    <button type="button" class="rounded-full px-2.5 py-1 font-semibold text-rose-700 transition-colors hover:bg-rose-50" @click="removeContact(contact.id)" :aria-label="'Remove ' + contact.name">Remove</button>
                                 @endif
                             </div>
                         </li>
@@ -54,22 +55,22 @@
                 </ul>
                 <p class="text-xs text-slate-500" x-show="!contacts.length">No contacts yet.</p>
 
-                <form class="mt-3 grid grid-cols-2 gap-2" @submit.prevent="addContact()" novalidate>
+                <form class="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-white p-3 shadow-soft" @submit.prevent="addContact()" novalidate>
                     @foreach (['name' => 'Contact name', 'position' => 'Position', 'email' => 'Email', 'phone' => 'Phone'] as $name => $label)
                         <x-ui.field :$label :for="$id.'-contact-'.$name" hide-label>
                             <x-ui.input :id="$id.'-contact-'.$name" :placeholder="$label" x-model="contactDraft.{{ $name }}" />
                         </x-ui.field>
                     @endforeach
-                    <p class="col-span-2 text-xs text-rose-700" role="alert" x-show="contactError" x-text="contactError"></p>
+                    <p class="col-span-2 rounded-2xl bg-rose-50 px-4 py-2.5 text-xs text-rose-700" role="alert" x-show="contactError" x-text="contactError"></p>
                     <x-ui.button type="submit" class="col-span-2">Add contact</x-ui.button>
                 </form>
             </section>
 
             <section class="mt-8" aria-label="Projects">
-                <h4 class="mb-3 text-sm font-semibold">Projects</h4>
-                <ul class="space-y-1 text-xs">
+                <h4 class="mb-3 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Projects</h4>
+                <ul class="space-y-2 text-xs">
                     <template x-for="project in projects" :key="project.id">
-                        <li class="flex justify-between gap-2"><span dir="auto" x-text="project.name"></span><span class="text-slate-500" x-text="project.status"></span></li>
+                        <li class="flex items-center justify-between gap-2 rounded-2xl bg-white px-4 py-3 shadow-soft"><span class="font-semibold" dir="auto" x-text="project.name"></span><x-ui.status-badge data-tone="neutral" x-text="project.status"></x-ui.status-badge></li>
                     </template>
                 </ul>
                 <p class="text-xs text-slate-500" x-show="!projects.length">No events are linked to this client.</p>

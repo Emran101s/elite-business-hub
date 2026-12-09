@@ -2,7 +2,7 @@
 @php($types = config('orbit.activity_types'))
 {{-- Works with the dataTable component: history, activity, activityError, logActivity(). --}}
 <section {{ $attributes }} aria-labelledby="{{ $id }}-heading">
-    <h4 id="{{ $id }}-heading" class="mb-4 text-sm font-semibold">Activity timeline</h4>
+    <h4 id="{{ $id }}-heading" class="mb-4 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Activity timeline</h4>
 
     <ol class="space-y-5 border-l-2 border-accent pl-4" x-show="history.length">
         <template x-for="entry in history" :key="entry.id">
