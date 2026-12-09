@@ -13,7 +13,7 @@
     @endif
 </x-ui.search-filter-bar>
 
-<p class="rounded-xl bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
+<p class="rounded-2xl bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700" role="alert" x-show="notice && inspectedId === null" x-cloak x-text="notice"></p>
 
 @if ($canWrite || $canDelete)
     <x-ui.bulk-action-bar>

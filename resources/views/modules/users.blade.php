@@ -25,10 +25,17 @@
     ];
 @endphp
 <div class="@container space-y-4 p-4" x-data="resourceList({{ Js::from($config) }})">
-    <div class="grid grid-cols-3 gap-2">
-        <x-ui.metric-card label="Total"><span x-text="rows.length"></span></x-ui.metric-card>
-        <x-ui.metric-card label="Active"><span x-text="count('Active')"></span></x-ui.metric-card>
-        <x-ui.metric-card label="Invited"><span x-text="count('Invited')"></span></x-ui.metric-card>
+    @unless ($canWrite)
+        <p class="flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
+            {{ svg('lucide-lock', 'size-4 shrink-0', ['aria-hidden' => 'true']) }}
+            <span>You can view the team, but only an administrator can add or change users.</span>
+        </p>
+    @endunless
+
+    <div class="grid grid-cols-3 gap-3">
+        <x-ui.metric-card label="Total" icon="users"><span x-text="rows.length"></span></x-ui.metric-card>
+        <x-ui.metric-card label="Active" icon="user-check"><span x-text="count('Active')"></span></x-ui.metric-card>
+        <x-ui.metric-card label="Invited" icon="mail"><span x-text="count('Invited')"></span></x-ui.metric-card>
     </div>
 
     <x-ui.record-list :$id :$columns :$fields :statuses="User::STATUSES" noun="user" add-label="Add user"
