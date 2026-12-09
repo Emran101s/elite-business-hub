@@ -47,6 +47,7 @@
                         <span class="mt-1 block pl-4 font-medium text-slate-500" x-text="money(totals.stages['{{ $stage }}'].total)"></span>
                     </h3>
                     <ul class="space-y-2.5">
+                        <li class="rounded-2xl border-2 border-dashed border-line px-3 py-8 text-center text-xs text-slate-400" x-show="!column('{{ $stage }}').length">Drop a deal here</li>
                         <template x-for="deal in column('{{ $stage }}')" :key="deal.id">
                             <li class="cursor-grab rounded-2xl bg-canvas p-3 text-xs transition hover:-translate-y-0.5 hover:shadow-soft active:cursor-grabbing" draggable="true" @dragstart="drag($event, deal.id)">
                                 <button type="button" class="block w-full text-left text-[13px] leading-snug font-bold" dir="auto" @click="inspect(deal.id)" x-text="deal.title"></button>

@@ -25,6 +25,7 @@
                             <span class="grid min-w-6 place-items-center rounded-full bg-canvas px-2 py-0.5 text-[11px] font-semibold text-slate-600" x-text="column('{{ $status }}').length"></span>
                         </h3>
                         <ul class="space-y-2.5">
+                            <li class="rounded-2xl border-2 border-dashed border-line px-3 py-8 text-center text-xs text-slate-400" x-show="!column('{{ $status }}').length">Drop a task here</li>
                             <template x-for="task in column('{{ $status }}')" :key="task.id">
                                 <li class="cursor-grab rounded-2xl bg-canvas p-3 text-xs transition hover:-translate-y-0.5 hover:shadow-soft active:cursor-grabbing" draggable="true" @dragstart="drag($event, task.id)">
                                     <button type="button" class="block w-full text-left text-[13px] leading-snug font-bold" dir="auto" @click="inspect(task.id)" x-text="task.title"></button>
