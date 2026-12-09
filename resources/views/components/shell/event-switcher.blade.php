@@ -15,7 +15,7 @@
         ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => Event::STATUSES],
     ];
 @endphp
-<div class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-1 text-xs" x-data="resourceList({{ Js::from($config) }})">
+<div class="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-1 text-xs transition-colors focus-within:border-gold hover:border-gold/50" x-data="resourceList({{ Js::from($config) }})">
     <span class="size-2 shrink-0 rounded-full" :class="activeEvent ? 'bg-signal' : 'bg-slate-300'" aria-hidden="true"></span>
     <label for="active-event" class="shrink-0 text-slate-500">Active event</label>
     <select id="active-event" class="max-w-56 min-w-0 truncate bg-transparent py-1 font-semibold" @change="activeEventId = Number($event.target.value) || null">
