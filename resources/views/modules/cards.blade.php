@@ -20,7 +20,7 @@
         <div class="mt-3 grid grid-cols-1 gap-3 @md:grid-cols-2">
             <x-ui.card title="Event readiness" icon="gauge">
                 <div class="text-4xl leading-none font-extrabold tracking-tight" x-text="metrics.readiness === null ? '—' : metrics.readiness + '%'"></div>
-                <div class="mt-3 h-2 rounded-full bg-slate-100" role="presentation">
+                <div class="mt-3 h-2 rounded-full bg-canvas" role="presentation">
                     <div class="h-2 rounded-full bg-accent transition-all" :style="`width: ${metrics.readiness ?? 0}%`"></div>
                 </div>
                 <p class="mt-2 text-slate-500" x-text="metrics.total ? metrics.done + ' of ' + metrics.total + ' tasks done' : 'Add tasks to measure readiness.'"></p>
@@ -31,7 +31,7 @@
                     @php($bar = ['To do' => 'bg-slate-400', 'In progress' => 'bg-accent', 'Review' => 'bg-accent-strong', 'Done' => 'bg-signal'][$status])
                     <div class="mb-3 last:mb-0">
                         <div class="mb-1 flex justify-between"><span class="font-medium">{{ $status }}</span><span class="font-semibold" x-text="eventTasks.filter((t) => t.status === '{{ $status }}').length"></span></div>
-                        <div class="h-2 rounded-full bg-slate-100">
+                        <div class="h-2 rounded-full bg-canvas">
                             <div class="h-2 rounded-full {{ $bar }}" :style="`width: ${metrics.total ? eventTasks.filter((t) => t.status === '{{ $status }}').length / metrics.total * 100 : 0}%`"></div>
                         </div>
                     </div>
@@ -41,13 +41,13 @@
             <x-ui.card title="Event pulse" icon="heart-pulse">
                 <div class="text-sm font-bold" dir="auto" x-text="activeEvent?.name"></div>
                 <p class="mt-0.5 text-slate-500" x-text="[activeEvent?.status, activeEvent?.venue, formatDate(activeEvent?.starts_on)].filter(Boolean).join(' · ')"></p>
-                <p class="mt-3 rounded-xl bg-canvas px-3 py-2" x-text="metrics.nextMilestone ? 'Next milestone: ' + metrics.nextMilestone.title + ', ' + formatDate(metrics.nextMilestone.due_on) : 'No upcoming milestone.'"></p>
+                <p class="mt-3 rounded-2xl bg-canvas px-3 py-2" x-text="metrics.nextMilestone ? 'Next milestone: ' + metrics.nextMilestone.title + ', ' + formatDate(metrics.nextMilestone.due_on) : 'No upcoming milestone.'"></p>
             </x-ui.card>
 
             <x-ui.card title="Alerts" icon="bell">
-                <p x-show="metrics.overdue" class="mb-2 rounded-xl bg-rose-50 px-3 py-2 font-medium text-rose-700"><span x-text="metrics.overdue"></span> overdue task(s).</p>
-                <p x-show="metrics.highPriority" class="mb-2 rounded-xl bg-accent-wash px-3 py-2 font-medium text-accent-text"><span x-text="metrics.highPriority"></span> open high-priority task(s).</p>
-                <p x-show="!metrics.overdue && !metrics.highPriority" class="rounded-xl bg-canvas px-3 py-2 text-slate-500">No alerts.</p>
+                <p x-show="metrics.overdue" class="mb-2 rounded-2xl bg-rose-50 px-3 py-2 font-medium text-rose-700"><span x-text="metrics.overdue"></span> overdue task(s).</p>
+                <p x-show="metrics.highPriority" class="mb-2 rounded-2xl bg-accent-wash px-3 py-2 font-medium text-accent-text"><span x-text="metrics.highPriority"></span> open high-priority task(s).</p>
+                <p x-show="!metrics.overdue && !metrics.highPriority" class="rounded-2xl bg-canvas px-3 py-2 text-slate-500">No alerts.</p>
             </x-ui.card>
 
             <x-ui.card title="Operational health" icon="shield-check">
@@ -67,8 +67,8 @@
 
             <x-ui.card title="Event financial snapshot" icon="wallet">
                 <div x-show="invoiced.count">
-                    <div class="flex justify-between rounded-xl bg-canvas px-3 py-2"><span class="text-slate-500">Invoiced</span><strong x-text="money(invoiced.billed)"></strong></div>
-                    <div class="mt-2 flex justify-between rounded-xl bg-canvas px-3 py-2"><span class="text-slate-500">Paid</span><strong x-text="money(invoiced.paid)"></strong></div>
+                    <div class="flex justify-between rounded-2xl bg-canvas px-3 py-2"><span class="text-slate-500">Invoiced</span><strong x-text="money(invoiced.billed)"></strong></div>
+                    <div class="mt-2 flex justify-between rounded-2xl bg-canvas px-3 py-2"><span class="text-slate-500">Paid</span><strong x-text="money(invoiced.paid)"></strong></div>
                 </div>
                 <p x-show="!invoiced.count" class="text-slate-500">No issued invoices for this event.</p>
             </x-ui.card>

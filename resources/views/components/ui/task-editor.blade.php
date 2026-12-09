@@ -21,7 +21,7 @@
             <x-ui.button variant="danger" x-show="inspectedId !== null" @click="window.confirm('Delete this task?') && removeOne()">Delete</x-ui.button>
         @endcan
     </x-ui.record-form>
-    <x-ui.field label="Depends on (save to apply)" :for="$id.'-depends'" error="errors.depends_on_id" class="mt-3">
+    <x-ui.field label="Depends on (save to apply)" :for="$id.'-depends'" error="errors.depends_on_id" class="mt-4 border-t border-line pt-4">
         <select id="{{ $id }}-depends" class="control" @change="draft.depends_on_id = Number($event.target.value) || null">
             <option value="" :selected="!draft.depends_on_id">Nothing</option>
             <template x-for="task in otherTasks" :key="task.id">
