@@ -21,6 +21,7 @@ export default (config) => ({
     moduleStore: createModuleStore(),
     menuOpen: false,
     fullscreen: false,
+    narrow: false,
     saveTimer: null,
     storageKey: `orbit.layout.v1.${config.userId}`,
 
@@ -49,6 +50,14 @@ export default (config) => ({
 
             clearTimeout(this.saveTimer);
             this.saveTimer = setTimeout(() => api('PUT', '/api/layout', { layout: value }).catch(() => {}), 800);
+        });
+
+        // Below 1024px one pane fills the width; the saved split choice is kept for wider screens.
+        const narrowQuery = window.matchMedia('(max-width: 1023px)');
+        this.narrow = narrowQuery.matches;
+        narrowQuery.addEventListener('change', (event) => {
+            this.narrow = event.matches;
+            this.$nextTick(() => this.fitWidgets());
         });
 
         this.$store.data.load('events');
@@ -83,8 +92,12 @@ export default (config) => ({
         return this.panes[this.active] === module;
     },
 
+    get splitView() {
+        return this.split && !this.narrow;
+    },
+
     shows(side) {
-        return this.split || this.active === side;
+        return this.splitView || this.active === side;
     },
 
     toggleSplit() {

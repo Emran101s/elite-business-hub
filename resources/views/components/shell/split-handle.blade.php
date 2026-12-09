@@ -1,4 +1,4 @@
-<div class="flex w-2 shrink-0 cursor-col-resize touch-none items-center" x-show="split"
+<div class="flex w-2 shrink-0 cursor-col-resize touch-none items-center" x-show="splitView"
      role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize panes"
      aria-valuemin="25" aria-valuemax="75" :aria-valuenow="Math.round(ratio)"
      @pointerdown="dragSplit($event)"

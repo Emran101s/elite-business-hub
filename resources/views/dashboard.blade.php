@@ -14,10 +14,10 @@
             <div class="flex min-h-0 flex-1">
                 <x-shell.module-rail />
 
-                <main class="flex min-w-0 flex-1 flex-col px-5 pt-1 pb-24">
+                <main class="flex min-w-0 flex-1 flex-col px-3 pt-1 pb-24 sm:px-5">
                     <div class="mb-4 flex justify-between gap-3">
-                        <h1 class="text-3xl font-bold tracking-tight">Landscape canvas<span class="text-accent">.</span></h1>
-                        <div class="flex gap-2">
+                        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Landscape canvas<span class="text-accent">.</span></h1>
+                        <div class="flex gap-2" x-show="!narrow">
                             <button type="button" class="grid size-10 place-items-center rounded-full bg-white shadow-soft transition-colors hover:text-accent-strong aria-pressed:bg-dark aria-pressed:text-white" @click="toggleSplit()" :aria-pressed="split" title="Toggle split" aria-label="Toggle split view">
                                 {{ svg('lucide-columns-2', 'size-[18px]', ['aria-hidden' => 'true']) }}
                             </button>
@@ -30,7 +30,7 @@
 
                     <div x-ref="panes" class="flex min-h-0 flex-1 gap-3">
                         <x-shell.workspace-pane side="left" letter="A"
-                            x-bind:style="{ width: split ? `calc((100% - 32px) * ${ratio / 100})` : '100%' }" />
+                            x-bind:style="{ width: splitView ? `calc((100% - 32px) * ${ratio / 100})` : '100%' }" />
                         <x-shell.split-handle />
                         <x-shell.workspace-pane side="right" letter="B" class="flex-1" />
                     </div>

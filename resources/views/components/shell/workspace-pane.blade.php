@@ -17,7 +17,7 @@
     <div class="min-h-0 flex-1">
         @foreach (\App\Support\ModuleRegistry::all() as $key => $module)
             <article class="flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft ring-1 transition"
-                     :class="split && active === '{{ $side }}' ? 'ring-accent/50' : 'ring-transparent'"
+                     :class="splitView && active === '{{ $side }}' ? 'ring-accent/50' : 'ring-transparent'"
                      x-show="panes.{{ $side }} === '{{ $key }}'" x-cloak data-module="{{ $key }}">
                 <x-ui.card-header>{{ $module['label'] }}</x-ui.card-header>
                 <div class="flex min-h-0 flex-1 flex-col overflow-auto bg-canvas">

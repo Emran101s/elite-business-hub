@@ -4,7 +4,7 @@
     <div class="leading-tight">
         <div class="text-lg font-extrabold tracking-tight text-dark">ORBIT<span class="text-accent">.</span></div>
         @if ($tagline)
-            <div class="text-[10px] tracking-[0.14em] text-slate-500">LANDSCAPE CONTROL ROOM</div>
+            <div class="hidden text-[10px] tracking-[0.14em] text-slate-500 md:block">LANDSCAPE CONTROL ROOM</div>
         @endif
     </div>
 </div>

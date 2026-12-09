@@ -9,9 +9,9 @@
         </button>
     @endforeach
 
-    <span class="mx-0.5 h-6 w-px bg-white/15" aria-hidden="true"></span>
+    <span class="mx-0.5 h-6 w-px bg-white/15" x-show="!narrow" aria-hidden="true"></span>
 
-    <button type="button" class="grid size-10 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-strong"
+    <button type="button" class="grid size-10 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-strong" x-show="!narrow"
             :class="!split && 'opacity-80'" @click="toggleSplit()" :aria-pressed="split" title="Toggle split" aria-label="Toggle split view">
         {{ svg('lucide-columns-2', 'size-5', ['aria-hidden' => 'true']) }}
     </button>

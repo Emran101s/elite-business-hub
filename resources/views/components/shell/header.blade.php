@@ -1,11 +1,11 @@
 @php($initial = mb_strtoupper(mb_substr(trim(auth()->user()->name), 0, 1)))
-<header class="relative z-10 flex h-[72px] shrink-0 items-center justify-between gap-4 px-6">
+<header class="relative z-10 flex h-[72px] shrink-0 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
     <x-ui.brand />
 
     <x-shell.event-switcher class="flex-1" />
 
     <div class="flex items-center gap-2">
-        <button type="button" class="grid size-10 place-items-center rounded-full bg-white text-slate-600 shadow-soft transition-colors hover:text-accent-strong"
+        <button type="button" class="hidden size-10 place-items-center rounded-full bg-white text-slate-600 shadow-soft transition-colors hover:text-accent-strong sm:grid"
                 @click="toggleFullscreen()" :aria-label="fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
                 :title="fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'">
             {{ svg('lucide-maximize', 'size-4', ['x-show' => '!fullscreen', 'aria-hidden' => 'true']) }}

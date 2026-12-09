@@ -18,7 +18,7 @@
 
         @media print {
             body { background: #fff !important; }
-            .sheet { box-shadow: none !important; margin: 0 !important; max-width: none !important; padding: 0 !important; }
+            .sheet { box-shadow: none !important; margin: 0 !important; max-width: none !important; padding: 0 !important; border-radius: 0 !important; }
             .screen-only { display: none !important; }
             thead { display: table-header-group; }
             tr, .keep-together { break-inside: avoid; }
@@ -27,21 +27,23 @@
     </style>
 </head>
 <body class="bg-outer text-ink">
-    <div class="screen-only mx-auto flex max-w-[210mm] items-center justify-between gap-3 px-4 pt-4 text-xs">
-        <span>Use your browser's print dialog and choose "Save as PDF" to make a PDF.</span>
-        <button type="button" class="rounded-xl bg-dark px-4 py-2 font-semibold text-white" onclick="window.print()">Print</button>
+    <div class="screen-only mx-auto mt-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 rounded-full bg-white py-2 pr-2 pl-5 text-xs shadow-soft">
+        <span class="text-slate-600">Use your browser's print dialog and choose "Save as PDF" to make a PDF.</span>
+        <button type="button" class="flex items-center gap-2 rounded-full bg-dark px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-strong" onclick="window.print()">
+            {{ svg('lucide-printer', 'size-3.5', ['aria-hidden' => 'true']) }} Print
+        </button>
     </div>
     @if (! isset($company['name']))
-        <p class="screen-only mx-auto mt-3 max-w-[210mm] rounded-xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
+        <p class="screen-only mx-auto mt-3 max-w-[210mm] rounded-2xl bg-accent-soft px-5 py-3 text-xs text-accent-text">
             Your company details are not set. Add the ORBIT_COMPANY_* values to the .env file before sending this document.
         </p>
     @endif
 
-    <main class="sheet mx-auto my-4 max-w-[210mm] bg-white p-10 text-xs shadow-lg">
-        <header class="flex justify-between gap-6 border-b-2 border-dark pb-5">
+    <main class="sheet mx-auto my-4 max-w-[210mm] rounded-3xl bg-white p-6 text-xs shadow-soft sm:p-10">
+        <header class="flex flex-wrap justify-between gap-6 border-b-2 border-accent pb-5">
             <div>
                 @isset($company['name'])
-                    <div class="text-base font-semibold" dir="auto">{{ $company['name'] }}</div>
+                    <div class="text-lg font-extrabold tracking-tight" dir="auto">{{ $company['name'] }}</div>
                 @endisset
                 @foreach (['address', 'email', 'phone'] as $key)
                     @isset($company[$key])
@@ -53,19 +55,19 @@
                 @endisset
             </div>
             <div class="text-right">
-                <h1 class="text-2xl font-semibold tracking-wide text-dark uppercase">{{ $label }}</h1>
+                <h1 class="text-2xl font-extrabold tracking-wide text-accent-strong uppercase">{{ $label }}</h1>
                 <div class="mt-1 font-semibold">{{ $document->number }}</div>
                 @if ($document->status === 'Draft' || $document->status === 'Cancelled')
                     <div class="mt-1 text-lg font-bold tracking-widest text-rose-700 uppercase">{{ $document->status }}</div>
                 @else
-                    <div class="mt-1 text-slate-600">{{ $document->status }}</div>
+                    <div class="mt-1.5 inline-block rounded-full bg-canvas px-3 py-1 font-semibold text-slate-600">{{ $document->status }}</div>
                 @endif
             </div>
         </header>
 
-        <section class="mt-5 flex justify-between gap-6">
+        <section class="mt-5 flex flex-wrap justify-between gap-6">
             <div>
-                <h2 class="font-semibold text-accent-strong uppercase">Client</h2>
+                <h2 class="text-[10px] font-semibold tracking-[0.12em] text-accent-strong uppercase">Client</h2>
                 <div class="font-semibold" dir="auto">{{ $client['name'] }}</div>
                 @foreach (['contact', 'email', 'phone'] as $key)
                     @if ($client[$key] ?? null)
@@ -85,15 +87,16 @@
             </dl>
         </section>
 
-        <table class="mt-6 w-full border-collapse text-left">
+        <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[520px] border-collapse text-left">
             <thead>
-                <tr class="bg-dark text-white">
-                    <th class="p-2">Description</th>
-                    <th class="p-2 text-right">Qty</th>
-                    <th class="p-2 text-right">Rate</th>
-                    <th class="p-2 text-right">Amount</th>
-                    <th class="p-2">Tax</th>
-                    <th class="p-2 text-right">Total</th>
+                <tr class="bg-canvas text-[10px] tracking-[0.1em] text-slate-600 uppercase">
+                    <th class="rounded-l-xl p-2.5">Description</th>
+                    <th class="p-2.5 text-right">Qty</th>
+                    <th class="p-2.5 text-right">Rate</th>
+                    <th class="p-2.5 text-right">Amount</th>
+                    <th class="p-2.5">Tax</th>
+                    <th class="rounded-r-xl p-2.5 text-right">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -120,19 +123,20 @@
                 @endforelse
             </tbody>
         </table>
+        </div>
 
-        <dl class="keep-together mt-4 ml-auto grid w-64 grid-cols-2 gap-y-1 text-right">
+        <dl class="keep-together mt-4 ml-auto grid w-64 grid-cols-2 gap-y-1 rounded-2xl bg-canvas p-4 text-right">
             <dt class="text-slate-500">Subtotal</dt>
             <dd>{{ Money::format($totals['subtotal_fils']) }}</dd>
             <dt class="text-slate-500">Tax</dt>
             <dd>{{ Money::format($totals['tax_fils']) }}</dd>
-            <dt class="border-t-2 border-dark pt-1 text-sm font-semibold">Total JOD</dt>
-            <dd class="border-t-2 border-dark pt-1 text-sm font-semibold">{{ Money::format($totals['total_fils']) }}</dd>
+            <dt class="border-t-2 border-accent pt-2 text-sm font-extrabold">Total JOD</dt>
+            <dd class="border-t-2 border-accent pt-2 text-sm font-extrabold">{{ Money::format($totals['total_fils']) }}</dd>
         </dl>
 
         @if ($document->terms)
             <section class="keep-together mt-6">
-                <h2 class="font-semibold text-accent-strong uppercase">Terms</h2>
+                <h2 class="text-[10px] font-semibold tracking-[0.12em] text-accent-strong uppercase">Terms</h2>
                 <p class="whitespace-pre-line" dir="auto">{{ $document->terms }}</p>
             </section>
         @endif
