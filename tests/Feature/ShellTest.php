@@ -75,7 +75,8 @@ class ShellTest extends TestCase
             $response->assertSee($name);
         }
 
-        $response->assertSee('PREMIUM / V4')
+        $response->assertSee('LANDSCAPE CONTROL ROOM')
+            ->assertDontSee('PREMIUM / V4')
             ->assertSee('No event selected')
             ->assertSee('No active event');
     }

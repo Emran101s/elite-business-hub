@@ -34,10 +34,10 @@
     <div class="overflow-x-auto pb-2">
         <div class="grid min-w-[640px] grid-cols-4 gap-2">
             @foreach (Opportunity::STAGES as $stage)
-                <section class="min-h-48 rounded-[16px] border border-line bg-canvas p-2" aria-label="{{ $stage }}"
+                <section class="min-h-48 rounded-2xl bg-white p-2 shadow-soft" aria-label="{{ $stage }}"
                          @dragover.prevent @drop.prevent="drop('stage', '{{ $stage }}')">
-                    <h3 class="rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white">
-                        <span class="flex justify-between">{{ $stage }} <span class="text-gold" x-text="column('{{ $stage }}').length"></span></span>
+                    <h3 class="rounded-full bg-canvas px-3 py-2 text-xs font-semibold text-ink">
+                        <span class="flex justify-between">{{ $stage }} <span class="text-accent" x-text="column('{{ $stage }}').length"></span></span>
                         <span class="block font-normal text-slate-300" x-text="money(totals.stages['{{ $stage }}'].total)"></span>
                     </h3>
                     <ul class="mt-2 space-y-2">
@@ -47,7 +47,7 @@
                                 <div class="text-slate-500" dir="auto" x-text="deal.client"></div>
                                 <div class="mt-2 font-semibold" x-text="money(deal.amount_fils)"></div>
                                 <div class="text-slate-500" x-text="deal.owner + ' · ' + deal.confidence + '%'"></div>
-                                <div class="mt-1 text-gold-muted" x-text="deal.next_action"></div>
+                                <div class="mt-1 text-accent-strong" x-text="deal.next_action"></div>
                                 <select class="mt-2 w-full rounded-lg border border-line bg-white p-1" :aria-label="'Stage of ' + deal.title"
                                         @change="move(deal.id, { stage: $event.target.value })">
                                     @foreach (Opportunity::STAGES as $option)

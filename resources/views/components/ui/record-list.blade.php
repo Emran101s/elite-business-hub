@@ -24,7 +24,7 @@
     </x-ui.bulk-action-bar>
 @endif
 
-<x-ui.data-table :caption="ucfirst($noun).' records'" :$columns :$titleKey class="rounded-[16px] border border-line"
+<x-ui.data-table :caption="ucfirst($noun).' records'" :$columns :$titleKey class="rounded-2xl border border-line bg-white"
                  x-show="rows.length" x-cloak />
 
 <x-ui.empty-state :icon="$emptyIcon" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading && !source.error" x-cloak>

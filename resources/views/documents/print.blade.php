@@ -29,16 +29,16 @@
 <body class="bg-outer text-ink">
     <div class="screen-only mx-auto flex max-w-[210mm] items-center justify-between gap-3 px-4 pt-4 text-xs">
         <span>Use your browser's print dialog and choose "Save as PDF" to make a PDF.</span>
-        <button type="button" class="rounded-xl bg-navy px-4 py-2 font-semibold text-white" onclick="window.print()">Print</button>
+        <button type="button" class="rounded-xl bg-dark px-4 py-2 font-semibold text-white" onclick="window.print()">Print</button>
     </div>
     @if (! isset($company['name']))
-        <p class="screen-only mx-auto mt-3 max-w-[210mm] rounded-xl bg-gold-pale px-4 py-3 text-xs text-gold-text">
+        <p class="screen-only mx-auto mt-3 max-w-[210mm] rounded-xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
             Your company details are not set. Add the ORBIT_COMPANY_* values to the .env file before sending this document.
         </p>
     @endif
 
     <main class="sheet mx-auto my-4 max-w-[210mm] bg-white p-10 text-xs shadow-lg">
-        <header class="flex justify-between gap-6 border-b-2 border-navy pb-5">
+        <header class="flex justify-between gap-6 border-b-2 border-dark pb-5">
             <div>
                 @isset($company['name'])
                     <div class="text-base font-semibold" dir="auto">{{ $company['name'] }}</div>
@@ -53,7 +53,7 @@
                 @endisset
             </div>
             <div class="text-right">
-                <h1 class="text-2xl font-semibold tracking-wide text-navy uppercase">{{ $label }}</h1>
+                <h1 class="text-2xl font-semibold tracking-wide text-dark uppercase">{{ $label }}</h1>
                 <div class="mt-1 font-semibold">{{ $document->number }}</div>
                 @if ($document->status === 'Draft' || $document->status === 'Cancelled')
                     <div class="mt-1 text-lg font-bold tracking-widest text-rose-700 uppercase">{{ $document->status }}</div>
@@ -65,7 +65,7 @@
 
         <section class="mt-5 flex justify-between gap-6">
             <div>
-                <h2 class="font-semibold text-gold-muted uppercase">Client</h2>
+                <h2 class="font-semibold text-accent-strong uppercase">Client</h2>
                 <div class="font-semibold" dir="auto">{{ $client['name'] }}</div>
                 @foreach (['contact', 'email', 'phone'] as $key)
                     @if ($client[$key] ?? null)
@@ -87,7 +87,7 @@
 
         <table class="mt-6 w-full border-collapse text-left">
             <thead>
-                <tr class="bg-navy text-white">
+                <tr class="bg-dark text-white">
                     <th class="p-2">Description</th>
                     <th class="p-2 text-right">Qty</th>
                     <th class="p-2 text-right">Rate</th>
@@ -126,13 +126,13 @@
             <dd>{{ Money::format($totals['subtotal_fils']) }}</dd>
             <dt class="text-slate-500">Tax</dt>
             <dd>{{ Money::format($totals['tax_fils']) }}</dd>
-            <dt class="border-t-2 border-navy pt-1 text-sm font-semibold">Total JOD</dt>
-            <dd class="border-t-2 border-navy pt-1 text-sm font-semibold">{{ Money::format($totals['total_fils']) }}</dd>
+            <dt class="border-t-2 border-dark pt-1 text-sm font-semibold">Total JOD</dt>
+            <dd class="border-t-2 border-dark pt-1 text-sm font-semibold">{{ Money::format($totals['total_fils']) }}</dd>
         </dl>
 
         @if ($document->terms)
             <section class="keep-together mt-6">
-                <h2 class="font-semibold text-gold-muted uppercase">Terms</h2>
+                <h2 class="font-semibold text-accent-strong uppercase">Terms</h2>
                 <p class="whitespace-pre-line" dir="auto">{{ $document->terms }}</p>
             </section>
         @endif

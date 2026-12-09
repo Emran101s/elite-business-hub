@@ -25,7 +25,7 @@
     ];
 @endphp
 <div class="@container space-y-4 p-4" x-data="dataTable({{ Js::from($table) }})">
-    <p class="rounded-xl bg-gold-wash px-3 py-2 text-xs text-gold-text">
+    <p class="rounded-xl bg-accent-wash px-3 py-2 text-xs text-accent-text">
         <strong>Examples only.</strong> Placeholder content, local development only. Nothing is saved.
     </p>
 
@@ -47,9 +47,9 @@
         <x-ui.button variant="danger" @click="askDelete()">Delete</x-ui.button>
     </x-ui.bulk-action-bar>
 
-    <x-ui.data-table caption="Example records" :$columns class="rounded-[16px] border border-line" />
+    <x-ui.data-table caption="Example records" :$columns class="rounded-2xl border border-line" />
 
-    <div class="rounded-[16px] border border-line">
+    <div class="rounded-2xl border border-line">
         <h3 class="px-4 pt-3 text-xs font-semibold">Loading state</h3>
         <x-ui.loading-state label="Example loading state" />
     </div>

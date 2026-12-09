@@ -41,7 +41,7 @@
             @endif
         </x-ui.bulk-action-bar>
 
-        <x-ui.data-table caption="Tasks" :$columns title-key="title" class="rounded-[16px] border border-line" x-show="rows.length" />
+        <x-ui.data-table caption="Tasks" :$columns title-key="title" class="rounded-2xl border border-line" x-show="rows.length" />
         <x-ui.empty-state icon="list-checks" title="No tasks yet" x-show="!rows.length && !source.loading">
             Use "New task" to plan the first piece of work for this event.
         </x-ui.empty-state>

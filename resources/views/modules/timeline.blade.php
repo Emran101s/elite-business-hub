@@ -11,9 +11,9 @@
             <x-ui.button variant="primary" class="ml-auto" @click="openCreate()">{{ svg('lucide-plus', 'size-3.5', ['aria-hidden' => 'true']) }} New task</x-ui.button>
         </div>
 
-        <div class="flex overflow-hidden rounded-[16px] border border-line text-xs" x-show="gantt.rows.length">
-            <div class="w-40 shrink-0 border-r border-line bg-canvas">
-                <div class="flex h-10 items-center bg-navy px-3 font-semibold text-white">Workstream / task</div>
+        <div class="flex overflow-hidden rounded-2xl border border-line bg-white text-xs" x-show="gantt.rows.length">
+            <div class="w-40 shrink-0 border-r border-line bg-white">
+                <div class="flex h-10 items-center border-b border-line bg-white px-3 font-semibold">Workstream / task</div>
                 <template x-for="row in gantt.rows" :key="row.task.id">
                     <button type="button" class="block h-8 w-full truncate border-b border-line px-3 text-left" @click="inspect(row.task.id)">
                         <span class="text-slate-500" x-show="row.task.stream" x-text="row.task.stream + ' · '"></span><span x-text="row.task.title"></span>
@@ -22,10 +22,10 @@
             </div>
             <div class="min-w-0 flex-1 overflow-x-auto" x-ref="chart" tabindex="0" aria-label="Timeline chart">
                 <div class="relative" :style="`width: ${gantt.width}px`">
-                    <div class="flex h-10 bg-navy text-white">
+                    <div class="flex h-10 border-b border-line bg-white text-slate-600">
                         <template x-for="day in gantt.days" :key="day">
                             <div class="shrink-0 overflow-hidden text-center text-[10px] leading-5" :style="`width: ${dayWidth}px`">
-                                <div class="text-gold" x-text="dayLabel(day) === '1' || day === gantt.days[0] ? monthLabel(day) : '&nbsp;'"></div>
+                                <div class="text-accent" x-text="dayLabel(day) === '1' || day === gantt.days[0] ? monthLabel(day) : '&nbsp;'"></div>
                                 <div x-text="dayLabel(day)"></div>
                             </div>
                         </template>
@@ -33,7 +33,7 @@
                     <div class="relative" :style="`height: ${gantt.height}px`">
                         <div class="absolute inset-y-0 w-px bg-signal" :style="`left: ${gantt.todayX}px`" aria-hidden="true"></div>
                         <svg class="pointer-events-none absolute inset-0" :width="gantt.width" :height="gantt.height" aria-hidden="true"
-                             x-html="gantt.links.map((l) => `<path d='M${l.x1} ${l.y1} H${l.x1 + 6} V${l.y2} H${l.x2}' fill='none' stroke='#A8752E' stroke-width='1.5'/>`).join('')"></svg>
+                             x-html="gantt.links.map((l) => `<path d='M${l.x1} ${l.y1} H${l.x1 + 6} V${l.y2} H${l.x2}' fill='none' stroke='#A4A19C' stroke-width='1.5'/>`).join('')"></svg>
                         <template x-for="row in gantt.rows" :key="row.task.id">
                             <button type="button" class="absolute h-4"
                                     :class="row.task.is_milestone ? 'rotate-45 scale-75 rounded-sm' : 'rounded-full'"

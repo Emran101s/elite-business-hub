@@ -3,9 +3,11 @@
 Event operating system: Laravel, Blade, Tailwind CSS and Alpine.js.
 Handoff phases 1 to 6 are built.
 
-**Parity with the original V4 is unverified.** ORBIT was built from `design-reference/orbit-v4-handoff.md`
-and `design-reference/orbit-v4-starter.jsx`. The original V4 canvas source and its screenshots were never
-available, so nothing here can be called an exact match.
+**Visual design.** The interface follows a soft-surface, single-accent style taken from three screen recordings Emran supplied (warm grey canvas, white rounded cards, orange accent, black pill buttons, round icon buttons). That replaced the earlier Premium V4 look (cream, gold and navy). Only the design language is reused: the recordings show another product, whose name, content and imagery are not used here. The AI assistant, voice mode and charts in the recordings are not built.
+
+**Parity with the original V4 is unverified**, and it is no longer a goal for the look. The structure was
+built from `design-reference/orbit-v4-handoff.md` and `design-reference/orbit-v4-starter.jsx`. The original
+V4 canvas source and its screenshots were never available.
 
 Emran approved the shell (Phase 1) and shared components (Phase 2) on 2026-12-07.
 Phases 3 to 6 have not been reviewed yet.
@@ -73,7 +75,7 @@ row: **unverified against original V4**.
 
 | Component | File | Behaviour | Data | Tests |
 |---|---|---|---|---|
-| Design tokens | `resources/css/app.css` | V4 palette and radii | n/a | screenshots |
+| Design tokens | `resources/css/app.css` | warm greys, one orange accent, black pill buttons, soft shadows | n/a | screenshots |
 | Shell, header, rail, dock | `views/dashboard.blade.php`, `components/shell/` | landscape control room | n/a | `ShellTest`; fullscreen untested |
 | Panes and widgets | `resources/js/workspace.js`, `shell.js` | split, swap, resize, drag, minimize | backend (per account) and browser | `tests/js/workspace.test.js` |
 | Sign-in | `app/Http/Controllers/Auth/` | throttled, no public registration | backend | `ShellTest` |

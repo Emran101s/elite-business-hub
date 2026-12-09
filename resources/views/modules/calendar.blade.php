@@ -18,7 +18,7 @@
         ['name' => 'ends_at', 'label' => 'Ends', 'type' => 'time', 'half' => true],
         ['name' => 'notes', 'label' => 'Notes', 'type' => 'textarea'],
     ];
-    $chip = "{ 'bg-navy text-white': item.layer === 'Production', 'bg-gold-pale text-gold-text': item.layer === 'Logistics', 'bg-signal/20 text-ink': item.layer === 'Approvals', 'bg-slate-200 text-ink': item.layer === 'Meetings', 'border border-line text-slate-600': item.layer === 'Tasks' }";
+    $chip = "{ 'bg-dark text-white': item.layer === 'Production', 'bg-accent-soft text-accent-text': item.layer === 'Logistics', 'bg-signal/20 text-ink': item.layer === 'Approvals', 'bg-slate-200 text-ink': item.layer === 'Meetings', 'border border-line text-slate-600': item.layer === 'Tasks' }";
 @endphp
 <div class="@container p-4" x-data="calendarView({{ Js::from($config) }})">
     <x-ui.needs-event>
@@ -26,7 +26,7 @@
         <div class="flex flex-wrap items-center gap-2">
             <div class="flex overflow-hidden rounded-xl border border-line" role="group" aria-label="Calendar view">
                 @foreach (['Month', 'Week', 'Agenda'] as $mode)
-                    <button type="button" class="px-3 py-2 text-xs font-semibold" :class="mode === '{{ $mode }}' && 'bg-navy text-white'"
+                    <button type="button" class="px-3 py-2 text-xs font-semibold" :class="mode === '{{ $mode }}' && 'bg-dark text-white'"
                             :aria-pressed="mode === '{{ $mode }}'" @click="mode = '{{ $mode }}'">{{ $mode }}</button>
                 @endforeach
             </div>
@@ -39,7 +39,7 @@
 
         <div class="flex flex-wrap gap-1" aria-label="Layers">
             <template x-for="layer in layers" :key="layer">
-                <button type="button" class="rounded-full border border-line px-3 py-1 text-xs" :class="hiddenLayers.includes(layer) ? 'text-slate-400 line-through' : 'bg-gold-wash text-gold-text'"
+                <button type="button" class="rounded-full border border-line px-3 py-1 text-xs" :class="hiddenLayers.includes(layer) ? 'text-slate-400 line-through' : 'bg-accent-wash text-accent-text'"
                         :aria-pressed="!hiddenLayers.includes(layer)" @click="toggleLayer(layer)" x-text="layer"></button>
             </template>
         </div>
@@ -53,7 +53,7 @@
             <div class="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-line bg-line">
                 <template x-for="day in days" :key="day">
                     <button type="button" class="flex min-h-16 min-w-0 flex-col items-stretch gap-0.5 bg-white p-1 text-left text-[10px]"
-                            :class="{ '!bg-canvas text-slate-400': !inMonth(day), 'ring-2 ring-gold ring-inset': day === selectedDay, 'min-h-40': mode === 'Week' }"
+                            :class="{ '!bg-canvas text-slate-400': !inMonth(day), 'ring-2 ring-accent ring-inset': day === selectedDay, 'min-h-40': mode === 'Week' }"
                             :aria-label="[dayNumber(day), ...on(day).map((item) => item.title), longDay(day), on(day).length + ' items'].join(' ')" @click="selectedDay = day">
                         <span class="self-start rounded-full px-1" :class="isToday(day) && 'bg-signal font-bold text-white'" x-text="dayNumber(day)"></span>
                         <template x-for="item in on(day).slice(0, mode === 'Week' ? 8 : 2)" :key="item.key">
@@ -68,7 +68,7 @@
         <div class="space-y-3" x-show="mode === 'Agenda'">
             <template x-for="day in agenda" :key="day">
                 <div>
-                    <h4 class="text-xs font-semibold text-gold-muted" x-text="longDay(day)"></h4>
+                    <h4 class="text-xs font-semibold text-accent-strong" x-text="longDay(day)"></h4>
                     <ul class="mt-1 space-y-1">
                         <template x-for="item in on(day)" :key="item.key">
                             <li class="flex gap-2 rounded-lg border border-line p-2 text-xs">
@@ -82,8 +82,8 @@
             <p class="text-xs text-slate-500" x-show="!agenda.length">Nothing scheduled this month.</p>
         </div>
 
-        <section class="overflow-hidden rounded-[16px] bg-navy text-white" aria-label="Selected day">
-            <h3 class="border-b border-white/10 px-4 py-3 text-xs font-semibold text-gold" x-text="longDay(selectedDay)"></h3>
+        <section class="overflow-hidden rounded-2xl bg-dark text-white" aria-label="Selected day">
+            <h3 class="border-b border-white/10 px-4 py-3 text-xs font-semibold text-accent" x-text="longDay(selectedDay)"></h3>
             <ul class="space-y-2 p-4 text-xs">
                 <template x-for="item in on(selectedDay)" :key="item.key">
                     <li class="flex items-start justify-between gap-2">
@@ -91,7 +91,7 @@
                             <div class="font-semibold" dir="auto" x-text="item.title"></div>
                             <div class="text-slate-300" x-text="[item.layer, [item.starts_at, item.ends_at].filter(Boolean).join('–'), item.notes].filter(Boolean).join(' · ')"></div>
                         </div>
-                        <button type="button" class="text-gold" x-show="item.layer !== 'Tasks'" @click="inspect(item.id)">Edit</button>
+                        <button type="button" class="text-accent" x-show="item.layer !== 'Tasks'" @click="inspect(item.id)">Edit</button>
                     </li>
                 </template>
                 <li class="text-slate-300" x-show="!on(selectedDay).length">Nothing on this day.</li>

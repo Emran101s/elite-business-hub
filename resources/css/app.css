@@ -3,23 +3,36 @@
 @source '../../storage/framework/views/*.php';
 @source not '../../design-reference';
 
-/* The only place Premium V4 colours are defined. */
+/* The only place ORBIT's colours, radii and shadows are defined. */
 @theme {
-    --color-outer: #E9EDF3;
-    --color-canvas: #FAFBFC;
-    --color-navy: #17263E;
-    --color-gold: #E9AD52;
-    --color-gold-muted: #A8752E;
-    --color-gold-text: #97641C;
-    --color-gold-pale: #FFF1DA;
-    --color-gold-wash: #FFF3DE;
-    --color-signal: #39BFC7;
-    --color-line: #E3E8EF;
-    --color-ink: #243247;
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
 
-    --radius-shell: 26px;
-    --radius-card: 20px;
-    --radius-widget: 19px;
+    --color-outer: #E4E2DF;
+    --color-canvas: #F6F5F3;
+    --color-dark: #141416;
+    --color-accent: #F0552B;
+    --color-accent-strong: #D4421A;
+    --color-accent-text: #B93614;
+    --color-accent-soft: #FDEBE4;
+    --color-accent-wash: #FEF2ED;
+    --color-signal: #2FB67C;
+    --color-line: #ECEAE6;
+    --color-ink: #1C1D21;
+
+    /* Warm greys replace the default cool slate. */
+    --color-slate-100: #F0EEEB;
+    --color-slate-200: #E4E1DD;
+    --color-slate-300: #D0CDC8;
+    --color-slate-400: #A4A19C;
+    --color-slate-500: #6E6C70;
+    --color-slate-600: #55535A;
+
+    --radius-shell: 32px;
+    --radius-card: 24px;
+    --radius-widget: 22px;
+
+    --shadow-soft: 0 1px 2px rgba(20, 20, 22, 0.04), 0 14px 32px -18px rgba(20, 20, 22, 0.16);
+    --shadow-float: 0 2px 4px rgba(20, 20, 22, 0.05), 0 24px 48px -16px rgba(20, 20, 22, 0.28);
 }
 
 @layer base {
@@ -28,7 +41,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-gold);
+        outline: 2px solid var(--color-accent);
         outline-offset: 2px;
     }
 }

@@ -28,7 +28,7 @@
                     <div class="mb-2">
                         <div class="flex justify-between"><span>{{ $status }}</span><span x-text="eventTasks.filter((t) => t.status === '{{ $status }}').length"></span></div>
                         <div class="h-1.5 rounded-full bg-line">
-                            <div class="h-1.5 rounded-full bg-gold" :style="`width: ${metrics.total ? eventTasks.filter((t) => t.status === '{{ $status }}').length / metrics.total * 100 : 0}%`"></div>
+                            <div class="h-1.5 rounded-full bg-accent" :style="`width: ${metrics.total ? eventTasks.filter((t) => t.status === '{{ $status }}').length / metrics.total * 100 : 0}%`"></div>
                         </div>
                     </div>
                 @endforeach
@@ -42,7 +42,7 @@
 
             <x-ui.card title="Alerts">
                 <p x-show="metrics.overdue" class="text-rose-700"><span x-text="metrics.overdue"></span> overdue task(s).</p>
-                <p x-show="metrics.highPriority" class="text-gold-text"><span x-text="metrics.highPriority"></span> open high-priority task(s).</p>
+                <p x-show="metrics.highPriority" class="text-accent-text"><span x-text="metrics.highPriority"></span> open high-priority task(s).</p>
                 <p x-show="!metrics.overdue && !metrics.highPriority" class="text-slate-500">No alerts.</p>
             </x-ui.card>
 

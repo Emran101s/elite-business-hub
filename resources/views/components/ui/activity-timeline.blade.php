@@ -4,11 +4,11 @@
 <section {{ $attributes }} aria-labelledby="{{ $id }}-heading">
     <h4 id="{{ $id }}-heading" class="mb-4 text-sm font-semibold">Activity timeline</h4>
 
-    <ol class="space-y-5 border-l-2 border-gold pl-4" x-show="history.length">
+    <ol class="space-y-5 border-l-2 border-accent pl-4" x-show="history.length">
         <template x-for="entry in history" :key="entry.id">
             <li class="text-xs">
                 <div class="flex items-center gap-2 font-bold">
-                    <span class="text-gold-muted" aria-hidden="true">
+                    <span class="text-accent-strong" aria-hidden="true">
                         @foreach ($types as $type => $icon)
                             {{ svg('lucide-'.$icon, 'size-3.5', ['x-show' => 'entry.type === \''.$type.'\'']) }}
                         @endforeach

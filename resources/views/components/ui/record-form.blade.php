@@ -14,7 +14,7 @@
             @endphp
             @if ($type === 'checkbox')
                 <label class="{{ $span }} flex items-center gap-2 text-xs font-semibold">
-                    <input id="{{ $inputId }}" type="checkbox" class="accent-navy" x-model="draft.{{ $name }}">
+                    <input id="{{ $inputId }}" type="checkbox" class="accent-accent" x-model="draft.{{ $name }}">
                     {{ $field['label'] }}
                 </label>
             @else

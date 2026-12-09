@@ -5,7 +5,7 @@
         <div class="flex items-center gap-3 motion-safe:animate-pulse" aria-hidden="true">
             <div class="size-8 rounded-full bg-line"></div>
             <div class="h-3 flex-1 rounded-full bg-line"></div>
-            <div class="h-3 w-16 rounded-full bg-gold-pale"></div>
+            <div class="h-3 w-16 rounded-full bg-accent-soft"></div>
         </div>
     @endfor
 </div>

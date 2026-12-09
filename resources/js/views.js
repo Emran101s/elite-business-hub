@@ -5,7 +5,7 @@ import { eventMetrics, formatJOD, ganttLayout, pipelineTotals } from './insights
 import resourceList, { extend } from './resource-list';
 
 const ROW_HEIGHT = 32;
-const BAR_COLOURS = ['#17263E', '#A8752E', '#39BFC7', '#E9AD52', '#64748B'];
+const BAR_COLOURS = ['#141416', '#F0552B', '#2FB67C', '#D4421A', '#A4A19C'];
 
 /** Drag a card onto a column. The select on each card does the same for keyboard and touch. */
 const dragging = {

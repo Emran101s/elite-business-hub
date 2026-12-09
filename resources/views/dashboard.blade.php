@@ -8,23 +8,23 @@
 <x-layouts.base title="Control room">
     <div class="min-h-screen p-3" x-data="orbitShell({{ Js::from($config) }})"
          @resize.window="fitWidgets()" @fullscreenchange.document="fullscreen = !!document.fullscreenElement">
-        <div x-ref="shell" class="relative mx-auto flex h-[calc(100vh-24px)] min-h-[740px] max-w-[1920px] flex-col overflow-hidden rounded-shell bg-canvas shadow-2xl">
+        <div x-ref="shell" class="relative mx-auto flex h-[calc(100vh-24px)] min-h-[740px] max-w-[1920px] flex-col overflow-hidden rounded-shell bg-canvas shadow-float">
             <x-shell.header />
 
             <div class="flex min-h-0 flex-1">
                 <x-shell.module-rail />
 
-                <main class="flex min-w-0 flex-1 flex-col p-5 pb-24">
+                <main class="flex min-w-0 flex-1 flex-col px-5 pt-1 pb-24">
                     <div class="mb-4 flex justify-between gap-3">
-                        <h1 class="text-3xl font-semibold">Landscape canvas<span class="text-gold">.</span></h1>
+                        <h1 class="text-3xl font-bold tracking-tight">Landscape canvas<span class="text-accent">.</span></h1>
                         <div class="flex gap-2">
-                            <button type="button" class="rounded-xl border border-line p-2 hover:bg-gold-pale" @click="toggleSplit()" :aria-pressed="split" title="Toggle split" aria-label="Toggle split view">
+                            <button type="button" class="grid size-10 place-items-center rounded-full bg-white shadow-soft transition-colors hover:text-accent-strong aria-pressed:bg-dark aria-pressed:text-white" @click="toggleSplit()" :aria-pressed="split" title="Toggle split" aria-label="Toggle split view">
                                 {{ svg('lucide-columns-2', 'size-[18px]', ['aria-hidden' => 'true']) }}
                             </button>
-                            <button type="button" class="rounded-xl border border-line p-2 hover:bg-gold-pale" @click="swap()" title="Swap" aria-label="Swap panes">
+                            <button type="button" class="grid size-10 place-items-center rounded-full bg-white shadow-soft transition-colors hover:text-accent-strong aria-pressed:bg-dark aria-pressed:text-white" @click="swap()" title="Swap" aria-label="Swap panes">
                                 {{ svg('lucide-arrow-left-right', 'size-[18px]', ['aria-hidden' => 'true']) }}
                             </button>
-                            <button type="button" class="rounded-xl border border-line px-3 text-xs hover:bg-gold-pale" @click="setRatio(50)">50:50</button>
+                            <button type="button" class="rounded-full bg-white px-4 text-xs font-semibold shadow-soft transition-colors hover:text-accent-strong" @click="setRatio(50)">50:50</button>
                         </div>
                     </div>
 

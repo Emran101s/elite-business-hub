@@ -47,7 +47,7 @@
         </x-ui.bulk-action-bar>
     @endif
 
-    <x-ui.data-table :caption="$label.' list'" :$columns title-key="number" class="rounded-[16px] border border-line" x-show="rows.length" />
+    <x-ui.data-table :caption="$label.' list'" :$columns title-key="number" class="rounded-2xl border border-line bg-white" x-show="rows.length" />
     <x-ui.empty-state :icon="config('orbit.modules.'.str_replace('_', '-', $type).'.icon')" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading">
         Use "New {{ $noun }}" to prepare the first one.
     </x-ui.empty-state>
@@ -60,7 +60,7 @@
     <x-ui.record-inspector :id="$id.'-inspector'" :eyebrow="'ORBIT / '.strtoupper($label)" class="!max-w-xl" x-ref="inspector" @close="inspectedId = null">
         <x-slot:title><span x-text="inspected ? inspected.number : 'New {{ $noun }}'"></span></x-slot:title>
 
-        <p class="mb-3 rounded-xl bg-gold-pale p-3 text-xs text-gold-text" x-show="!editable">
+        <p class="mb-3 rounded-xl bg-accent-soft p-3 text-xs text-accent-text" x-show="!editable">
             This {{ $noun }} is <span x-text="inspected?.status.toLowerCase()"></span> and can no longer be edited.
         </p>
 
@@ -108,7 +108,7 @@
                                     <label class="min-w-0 flex-1"><span>Tax name</span><input type="text" dir="auto" class="{{ $input }}" x-model="tax.name"></label>
                                     <label class="w-20"><span>Rate %</span><input type="text" inputmode="decimal" class="{{ $input }}" x-model="tax.rate"></label>
                                     <label class="flex items-center gap-1 py-1.5" title="Charge this tax on the amount plus the taxes above it">
-                                        <input type="checkbox" class="accent-navy" x-model="tax.compound"> Compound
+                                        <input type="checkbox" class="accent-accent" x-model="tax.compound"> Compound
                                     </label>
                                     <button type="button" class="py-1.5 text-rose-700" x-show="editable" @click="line.taxes.splice(position, 1)">Remove tax</button>
                                 </div>
@@ -116,7 +116,7 @@
 
                             <p class="text-rose-700" role="alert" x-show="lineError(index)" x-text="lineError(index)"></p>
                             <div class="flex justify-between gap-2" x-show="editable">
-                                <button type="button" class="text-gold-muted" x-show="line.taxes.length < 3" @click="addTax(line)">Add tax</button>
+                                <button type="button" class="text-accent-strong" x-show="line.taxes.length < 3" @click="addTax(line)">Add tax</button>
                                 <button type="button" class="ml-auto text-rose-700" @click="draft.lines.splice(index, 1)">Remove line</button>
                             </div>
                         </div>

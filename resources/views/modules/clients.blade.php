@@ -44,7 +44,7 @@
                             </div>
                             <div class="flex shrink-0 gap-2">
                                 <x-ui.status-badge data-tone="pending" x-show="contact.is_primary">Primary</x-ui.status-badge>
-                                <button type="button" class="text-gold-muted" x-show="!contact.is_primary" @click="makePrimary(contact.id)">Make primary</button>
+                                <button type="button" class="text-accent-strong" x-show="!contact.is_primary" @click="makePrimary(contact.id)">Make primary</button>
                                 @if ($canDelete)
                                     <button type="button" class="text-rose-700" @click="removeContact(contact.id)" :aria-label="'Remove ' + contact.name">Remove</button>
                                 @endif

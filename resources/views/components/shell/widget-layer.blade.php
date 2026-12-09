@@ -10,7 +10,7 @@
         <div class="grid grid-cols-2 gap-2">
             @foreach (config('orbit.quick_actions') as $key)
                 @php($module = config("orbit.modules.$key"))
-                <button type="button" class="rounded-lg bg-canvas p-2 text-left hover:bg-gold-pale" @click="open('{{ $key }}')">
+                <button type="button" class="rounded-lg bg-canvas p-2 text-left hover:bg-accent-soft" @click="open('{{ $key }}')">
                     {{ svg('lucide-'.$module['icon'], 'mb-1 size-4', ['aria-hidden' => 'true']) }}
                     {{ $module['label'] }}
                 </button>
