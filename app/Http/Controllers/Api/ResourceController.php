@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use Closure;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
@@ -16,9 +19,19 @@ use Illuminate\Support\Facades\Validator;
  * Shared list, create, update, bulk update and delete behaviour. Field names are the
  * same in present() and rules(), so a partial update is validated as a whole record.
  * Bulk calls act on exactly the IDs sent, all or nothing.
+ *
+ * Writes to one resource run one at a time. Several rules read other rows before writing
+ * (the next document number, the last administrator, the primary contact), so two writes
+ * at the same moment could both pass the check, or lock each other out in the database.
  */
 abstract class ResourceController extends Controller
 {
+    /** A lock is released after this long even if the request that took it died. */
+    private const int LOCK_SECONDS = 30;
+
+    /** How long a write waits for the one before it. */
+    private const int WAIT_SECONDS = 10;
+
     /** @var class-string<Model> */
     protected string $model;
 
@@ -68,7 +81,7 @@ abstract class ResourceController extends Controller
         Gate::authorize($this->writeAbility);
         $data = Validator::make($request->all(), $this->rules(null), attributes: $this->attributeNames())->validate();
 
-        $record = DB::transaction(function () use ($data): Model {
+        $record = $this->oneAtATime(function () use ($data): Model {
             $record = new $this->model;
             $this->persist($record, $data);
             $this->verify();
@@ -82,11 +95,13 @@ abstract class ResourceController extends Controller
     public function update(Request $request, string $id): JsonResponse
     {
         Gate::authorize($this->writeAbility);
-        $record = $this->query()->findOrFail($id);
 
-        DB::transaction(function () use ($request, $record): void {
+        $record = $this->oneAtATime(function () use ($request, $id): Model {
+            $record = $this->query()->findOrFail($id);
             $this->apply($record, $request->all());
             $this->verify();
+
+            return $record;
         });
 
         return response()->json(['data' => $this->present($record->refresh())]);
@@ -99,7 +114,7 @@ abstract class ResourceController extends Controller
         $changes = $request->collect('changes')->only($this->bulkFields)->all();
         abort_if($changes === [] || count($changes) !== count($request->input('changes')), 422, 'That field cannot be changed in bulk.');
 
-        DB::transaction(function () use ($request, $changes): void {
+        $this->oneAtATime(function () use ($request, $changes): void {
             foreach ($this->selected($request) as $record) {
                 $this->apply($record, $changes);
             }
@@ -115,7 +130,7 @@ abstract class ResourceController extends Controller
         Gate::authorize($this->deleteAbility);
         $request->validate(['ids' => ['required', 'array', 'min:1']]);
 
-        DB::transaction(function () use ($request): void {
+        $this->oneAtATime(function () use ($request): void {
             $records = $this->selected($request);
             $this->guardDelete($records);
             $records->each->delete();
@@ -123,6 +138,25 @@ abstract class ResourceController extends Controller
         });
 
         return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Runs a write in a transaction while holding this resource's lock. The lock is taken
+     * before the transaction starts, so the work always sees what the previous write saved.
+     *
+     * @template TResult
+     *
+     * @param  Closure(): TResult  $work
+     * @return TResult
+     */
+    private function oneAtATime(Closure $work): mixed
+    {
+        try {
+            return Cache::lock('orbit-write:'.$this->model, self::LOCK_SECONDS)
+                ->block(self::WAIT_SECONDS, fn (): mixed => DB::transaction($work));
+        } catch (LockTimeoutException) {
+            abort(503, 'The server is busy saving other changes. Try again in a moment.');
+        }
     }
 
     /** @return Collection<int, Model> */
