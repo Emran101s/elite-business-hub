@@ -8,7 +8,7 @@
     roles keep table semantics for assistive technology once the layout is no longer a table.
 --}}
 <div {{ $attributes->class('sm:overflow-x-auto') }}>
-    <table role="table" class="w-full text-left text-xs max-sm:block sm:min-w-[600px]">
+    <table role="table" class="w-full text-left text-xs max-sm:block sm:min-w-[560px]">
         <caption class="sr-only">{{ $caption }}</caption>
         <thead role="rowgroup" class="border-b border-line text-slate-500 max-sm:block">
             <tr role="row" class="max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4 max-sm:gap-y-2 max-sm:px-3 max-sm:py-3">
@@ -18,7 +18,7 @@
                            :disabled="!visible.length" @change="toggleAll()">
                 </th>
                 @foreach ($columns as $column)
-                    <th role="columnheader" class="px-3 py-3.5 max-sm:p-0" :aria-sort="ariaSort('{{ $column['key'] }}')">
+                    <th role="columnheader" class="px-2 py-3.5 max-sm:p-0 @3xl:px-3" :aria-sort="ariaSort('{{ $column['key'] }}')">
                         <button type="button" class="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.12em] uppercase max-sm:py-1" @click="sortBy('{{ $column['key'] }}')">
                             {{ $column['label'] }}
                             {{ svg('lucide-arrow-up', 'size-3', ['aria-hidden' => 'true', 'x-show' => 'ariaSort(\''.$column['key'].'\') === \'ascending\'']) }}
@@ -38,7 +38,7 @@
                     </td>
                     @foreach ($columns as $column)
                         <td role="cell" @class([
-                            'px-3 py-3.5 sm:whitespace-nowrap max-sm:col-start-2 max-sm:min-w-0 max-sm:p-0',
+                            'px-2 py-3.5 sm:whitespace-nowrap max-sm:col-start-2 max-sm:min-w-0 max-sm:p-0 @3xl:px-3',
                             'max-sm:col-span-2 max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-3' => ! $loop->first,
                         ]) @unless ($loop->first) :class="(row.{{ $column['key'] }} ?? '') === '' && 'max-sm:!hidden'" @endunless>
                             @unless ($loop->first)
@@ -65,7 +65,7 @@
                             @endif
                         </td>
                     @endforeach
-                    <td role="cell" class="px-4 py-3.5 text-right max-sm:col-start-3 max-sm:row-start-1 max-sm:p-0">
+                    <td role="cell" class="px-3 py-3.5 text-right @3xl:px-4 max-sm:col-start-3 max-sm:row-start-1 max-sm:p-0">
                         <x-ui.button class="!px-3.5 !py-1.5" @click="inspect(row.id)" x-bind:aria-label="'View ' + row.{{ $titleKey }}">View</x-ui.button>
                     </td>
                 </tr>
