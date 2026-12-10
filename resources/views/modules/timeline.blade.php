@@ -33,7 +33,7 @@
                     <div class="relative bg-[repeating-linear-gradient(to_bottom,transparent_0_31px,var(--color-line)_31px_32px)]" :style="`height: ${gantt.height}px`">
                         <div class="absolute inset-y-0 w-0.5 bg-accent/70" :style="`left: ${gantt.todayX}px`" aria-hidden="true"></div>
                         <svg class="pointer-events-none absolute inset-0" :width="gantt.width" :height="gantt.height" aria-hidden="true"
-                             x-html="gantt.links.map((l) => `<path d='M${l.x1} ${l.y1} H${l.x1 + 6} V${l.y2} H${l.x2}' fill='none' stroke='#A4A19C' stroke-width='1.5'/>`).join('')"></svg>
+                             x-html="gantt.links.map((l) => `<path d='M${l.x1} ${l.y1} H${l.x1 + 6} V${l.y2} H${l.x2}' fill='none' stroke='#98A1B8' stroke-width='1.5'/>`).join('')"></svg>
                         <template x-for="row in gantt.rows" :key="row.task.id">
                             <button type="button" class="absolute h-4 shadow-sm transition hover:brightness-110"
                                     :class="row.task.is_milestone ? 'rotate-45 scale-75 rounded-sm' : 'rounded-full'"

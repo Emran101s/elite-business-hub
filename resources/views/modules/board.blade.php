@@ -37,7 +37,7 @@
                                     </div>
                                     <div class="mt-3 flex items-center gap-2 text-slate-500">
                                         <span class="grid size-6 place-items-center rounded-full bg-white text-[10px] font-bold text-accent-strong" :title="task.owner" x-text="task.owner.slice(0, 2).toUpperCase()"></span>
-                                        <span class="flex items-center gap-1" x-show="task.due">{{ svg('lucide-calendar', 'size-3', ['aria-hidden' => 'true']) }}<span x-text="task.due"></span></span>
+                                        <span class="flex items-center gap-1 whitespace-nowrap" x-show="task.due">{{ svg('lucide-calendar', 'size-3', ['aria-hidden' => 'true']) }}<span x-text="task.due"></span></span>
                                     </div>
                                     <select class="control mt-3 !rounded-full !py-1.5 !text-[11px]" :aria-label="'Status of ' + task.title"
                                             @change="move(task.id, { status: $event.target.value })">

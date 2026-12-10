@@ -12,6 +12,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $label }} {{ $document->number }}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0B1638">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
     @vite('resources/css/app.css')
     <style>
         @page { size: A4; margin: 14mm; }
@@ -34,11 +42,11 @@
             .lines td { padding: 0; }
             .lines td:first-child { font-weight: 600; padding-bottom: 2px; }
             .lines td[data-label] { display: flex; justify-content: space-between; gap: 16px; text-align: right; }
-            .lines td[data-label]::before { content: attr(data-label); flex-shrink: 0; color: #64748b; font-weight: 400; text-align: left; }
+            .lines td[data-label]::before { content: attr(data-label); flex-shrink: 0; color: #5F6882; font-weight: 400; text-align: left; }
         }
     </style>
 </head>
-<body class="bg-outer text-ink">
+<body class="bg-outer font-sans text-ink antialiased">
     <div class="screen-only mx-auto mt-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-3 pl-5 text-xs shadow-soft sm:rounded-full sm:py-2 sm:pr-2">
         <span class="text-slate-600">Use your browser's print dialog and choose "Save as PDF" to make a PDF.</span>
         <button type="button" class="flex items-center gap-2 rounded-full bg-dark px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-strong" onclick="window.print()">

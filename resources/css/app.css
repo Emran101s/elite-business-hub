@@ -3,36 +3,41 @@
 @source '../../storage/framework/views/*.php';
 @source not '../../design-reference';
 
-/* The only place ORBIT's colours, radii and shadows are defined. */
+/* The only place ORBIT's colours, radii and shadows are defined. Colours follow the Elite Business Hub brand palette:
+   Midnight #0B1638, Stage Navy #142B6F, Electric Blue #2F6BFF, Beam Cyan #4FD8FF and Mist #EEF3FF. */
 @theme {
-    --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    /* Brand type: Sora for headlines, Manrope for text, IBM Plex Sans Arabic for Arabic. */
+    --font-sans: 'Manrope', 'IBM Plex Sans Arabic', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Sora', 'IBM Plex Sans Arabic', 'Manrope', 'Segoe UI', system-ui, sans-serif;
 
-    --color-outer: #E4E2DF;
-    --color-canvas: #F6F5F3;
-    --color-dark: #141416;
-    --color-accent: #F0552B;
-    --color-accent-strong: #D4421A;
-    --color-accent-text: #B93614;
-    --color-accent-soft: #FDEBE4;
-    --color-accent-wash: #FEF2ED;
+    --color-outer: #D9E1F5;
+    --color-canvas: #EEF3FF;
+    --color-dark: #0B1638;
+    --color-accent: #2F6BFF;
+    --color-accent-strong: #1F52DB;
+    --color-accent-text: #1B45C2;
+    --color-accent-soft: #DCE6FF;
+    --color-accent-wash: #F5F8FF;
+    --color-navy: #142B6F;
+    --color-beam: #4FD8FF;
     --color-signal: #2FB67C;
-    --color-line: #ECEAE6;
-    --color-ink: #1C1D21;
+    --color-line: #E1E7F5;
+    --color-ink: #0B1638;
 
-    /* Warm greys replace the default cool slate. */
-    --color-slate-100: #F0EEEB;
-    --color-slate-200: #E4E1DD;
-    --color-slate-300: #D0CDC8;
-    --color-slate-400: #A4A19C;
-    --color-slate-500: #6E6C70;
-    --color-slate-600: #55535A;
+    /* Navy-tinted greys replace the default slate. */
+    --color-slate-100: #EBEFF8;
+    --color-slate-200: #DCE2F0;
+    --color-slate-300: #C3CBDE;
+    --color-slate-400: #98A1B8;
+    --color-slate-500: #5F6882;
+    --color-slate-600: #48516C;
 
     --radius-shell: 32px;
     --radius-card: 24px;
     --radius-widget: 22px;
 
-    --shadow-soft: 0 1px 2px rgba(20, 20, 22, 0.04), 0 14px 32px -18px rgba(20, 20, 22, 0.16);
-    --shadow-float: 0 2px 4px rgba(20, 20, 22, 0.05), 0 24px 48px -16px rgba(20, 20, 22, 0.28);
+    --shadow-soft: 0 1px 2px rgba(11, 22, 56, 0.04), 0 14px 32px -18px rgba(11, 22, 56, 0.16);
+    --shadow-float: 0 2px 4px rgba(11, 22, 56, 0.05), 0 24px 48px -16px rgba(11, 22, 56, 0.28);
 
     /* Dialogs ease in. Used with motion-safe: so nothing moves for people who ask for less motion. */
     --animate-sheet-in: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -63,6 +68,12 @@
 @layer base {
     button:not(:disabled) {
         cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
     }
 
     :focus-visible {
@@ -111,7 +122,7 @@
     select.control {
         appearance: none;
         padding-right: 2.25rem;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6C70' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6882' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 0.85rem center;
         background-size: 0.9rem;
