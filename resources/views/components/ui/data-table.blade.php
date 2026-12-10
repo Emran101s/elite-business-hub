@@ -59,7 +59,7 @@
                                 <span @class(['@max-xl:min-w-0 @max-xl:text-right' => ! $loop->first, '@max-xl:font-bold' => $loop->first])>
                                     <span dir="auto" x-text="row.{{ $column['key'] }}"></span>
                                     @if ($column['under'] ?? false)
-                                        <span class="block text-slate-500" x-text="row.{{ $column['under'] }}"></span>
+                                        <span class="block font-normal text-slate-500" x-text="row.{{ $column['under'] }}"></span>
                                     @endif
                                 </span>
                             @endif
