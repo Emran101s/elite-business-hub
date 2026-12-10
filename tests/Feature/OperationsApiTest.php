@@ -25,6 +25,31 @@ class OperationsApiTest extends TestCase
         return [...['event_id' => $event->id, 'title' => 'Task', 'status' => 'To do', 'priority' => 'Medium'], ...$overrides];
     }
 
+    public function test_an_event_cannot_end_before_it_starts(): void
+    {
+        $event = ['name' => 'Gala', 'status' => 'Planned', 'starts_on' => '2027-03-10', 'ends_on' => '2027-03-09'];
+
+        $this->postJson('/api/events', $event)->assertUnprocessable()
+            ->assertJsonValidationErrors(['ends_on' => 'The end date field must be a date after or equal to start date.']);
+        $this->postJson('/api/events', [...$event, 'ends_on' => '2027-03-10'])->assertCreated();
+        $this->postJson('/api/events', [...$event, 'ends_on' => null, 'client_id' => 999])
+            ->assertJsonValidationErrors(['client_id' => 'The selected client is invalid.']);
+    }
+
+    public function test_a_created_event_returns_its_id_and_only_administrators_can_delete_it(): void
+    {
+        $id = $this->postJson('/api/events', ['name' => 'Gala', 'status' => 'Planned'])->assertCreated()
+            ->assertJsonPath('data.name', 'Gala')->json('data.id');
+        $this->postJson('/api/tasks', $this->task(Event::findOrFail($id)))->assertCreated();
+
+        $this->deleteJson('/api/events', ['ids' => [$id]])->assertForbidden();
+
+        $this->actingAs(User::factory()->admin()->create());
+        $this->deleteJson('/api/events', ['ids' => [$id]])->assertOk();
+        $this->assertSoftDeleted('events', ['id' => $id]);
+        $this->getJson('/api/tasks')->assertOk()->assertJsonCount(0, 'data');
+    }
+
     public function test_a_task_moves_between_columns_with_a_partial_update(): void
     {
         $event = Event::create(['name' => 'Event']);

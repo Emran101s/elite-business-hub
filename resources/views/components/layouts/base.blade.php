@@ -11,5 +11,6 @@
 </head>
 <body class="bg-outer font-sans text-ink antialiased">
     {{ $slot }}
+    <x-ui.confirm-dialog />
 </body>
 </html>

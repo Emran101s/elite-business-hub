@@ -1,5 +1,6 @@
-import { actionableIds, pruneSelection, selectAllState, toggleAllVisible, toggleRow } from './selection';
-import { nextSort, removeRows, updateRows, visibleRows } from './table';
+import { deleteQuestion } from './confirm.js';
+import { actionableIds, pruneSelection, selectAllState, toggleAllVisible, toggleRow } from './selection.js';
+import { nextSort, removeRows, updateRows, visibleRows } from './table.js';
 
 /**
  * Alpine behaviour for a list with search, filter, sort, selection, bulk actions,
@@ -10,7 +11,6 @@ import { nextSort, removeRows, updateRows, visibleRows } from './table';
  */
 export default (config) => ({
     table: null,
-    pendingDelete: [],
     inspectedId: null,
     draft: { name: '', status: '' },
     draftError: '',
@@ -97,19 +97,17 @@ export default (config) => ({
         this.clearSelection();
     },
 
-    askDelete() {
-        this.pendingDelete = this.targets;
+    /** Asks before deleting the selected rows; `question` carries the module's own wording (title, noun, note). */
+    async askDelete(question) {
+        const ids = this.targets;
 
-        if (this.pendingDelete.length) this.$refs.confirm.showModal();
+        if (ids.length && await this.$store.confirm.ask(deleteQuestion(question, ids.length))) await this.confirmDelete(ids);
     },
 
-    confirmDelete() {
+    confirmDelete(ids) {
         // Checked again: the list may have changed since the dialog opened.
-        const ids = actionableIds(this.pendingDelete, this.visibleIds);
-
-        this.table.rows = removeRows(this.table.rows, ids);
+        this.table.rows = removeRows(this.table.rows, actionableIds(ids, this.visibleIds));
         this.clearSelection();
-        this.$refs.confirm.close();
     },
 
     // Add and edit

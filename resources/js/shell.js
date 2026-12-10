@@ -1,7 +1,7 @@
-import { api } from './api';
-import { formatDate, today } from './dates';
-import { eventMetrics } from './insights';
-import { clampPosition, clampRatio, createModuleStore, defaultLayout, restoreLayout, swapPanes } from './workspace';
+import { api } from './api.js';
+import { formatDate, today } from './dates.js';
+import { eventMetrics } from './insights.js';
+import { clampPosition, clampRatio, createModuleStore, defaultLayout, restoreLayout, swapPanes } from './workspace.js';
 
 /** Follow a pointer drag until it is released or cancelled. */
 function trackPointer(event, onMove) {
@@ -58,6 +58,11 @@ export default (config) => ({
         narrowQuery.addEventListener('change', (event) => {
             this.narrow = event.matches;
             this.$nextTick(() => this.fitWidgets());
+        });
+
+        // An event removed elsewhere, or by another account, must not stay selected: new records would be filed under it.
+        this.$watch(() => this.$store.data.sets.events.loading, (loading) => {
+            if (!loading && !this.$store.data.sets.events.error && this.activeEventId !== null && !this.activeEvent) this.activeEventId = null;
         });
 
         this.$store.data.load('events');

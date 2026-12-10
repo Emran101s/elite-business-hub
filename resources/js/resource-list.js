@@ -1,6 +1,6 @@
-import dataTable from './data-table';
-import { actionableIds } from './selection';
-import { visibleRows } from './table';
+import dataTable from './data-table.js';
+import { actionableIds } from './selection.js';
+import { visibleRows } from './table.js';
 
 /** Add members, keeping getters as getters. */
 export const extend = (base, extra) => Object.defineProperties(base, Object.getOwnPropertyDescriptors(extra));
@@ -114,12 +114,10 @@ export default function resourceList(options) {
             return this.bulk({ status });
         },
 
-        async confirmDelete() {
-            const ids = actionableIds(this.pendingDelete, this.visibleIds);
+        async confirmDelete(ids) {
+            const actionable = actionableIds(ids, this.visibleIds);
 
-            this.$refs.confirm.close();
-
-            if (ids.length && await this.attempt(() => this.$store.data.remove(config.resource, ids))) {
+            if (actionable.length && await this.attempt(() => this.$store.data.remove(config.resource, actionable))) {
                 this.clearSelection();
             }
         },
@@ -134,6 +132,11 @@ export default function resourceList(options) {
             this.activityError = '';
             this.activity = { type: config.activityTypes[0], text: '' };
             this.$refs.inspector.showModal();
+
+            // A new record starts with its first field ready to type in, except on a touch screen, where that raises the keyboard.
+            if (id === null && matchMedia('(pointer: fine)').matches) {
+                this.$nextTick(() => this.$refs.inspector.querySelector('input, select, textarea')?.focus());
+            }
         },
 
         openCreate(values = {}) {
@@ -149,18 +152,22 @@ export default function resourceList(options) {
             if (record) this.openEditor(id, JSON.parse(JSON.stringify(pick(record, config.defaults))));
         },
 
+        /** Returns the saved record, or null when nothing was saved. */
         async save() {
-            if (this.busy) return;
+            if (this.busy) return null;
 
             this.errors = {};
             this.saved = false;
 
             const id = this.inspectedId;
-            const ok = await this.attempt(() => (id === null
-                ? this.$store.data.create(config.resource, this.draft)
-                : this.$store.data.update(config.resource, id, this.draft)));
+            let record = null;
+            const ok = await this.attempt(async () => {
+                ({ data: record } = await (id === null
+                    ? this.$store.data.create(config.resource, this.draft)
+                    : this.$store.data.update(config.resource, id, this.draft)));
+            });
 
-            if (!ok) return;
+            if (!ok) return null;
 
             if (id === null) {
                 this.$refs.inspector.close();
@@ -168,14 +175,23 @@ export default function resourceList(options) {
                 this.saved = true;
                 this.prune();
             }
+
+            return record;
         },
 
+        /** Returns whether the open record was deleted. */
         async removeOne() {
             const id = this.inspectedId;
+            const ok = await this.attempt(() => this.$store.data.remove(config.resource, [id]));
 
-            if (await this.attempt(() => this.$store.data.remove(config.resource, [id]))) {
-                this.$refs.inspector.close();
-            }
+            if (ok) this.$refs.inspector.close();
+
+            return ok;
+        },
+
+        /** Asks first, with the module's own wording, then deletes the open record. */
+        async confirmRemoveOne(question) {
+            return await this.$store.confirm.ask({ confirmLabel: 'Delete', ...question }) && this.removeOne();
         },
 
         // Client records: contacts, projects and timeline

@@ -45,7 +45,7 @@
     <x-ui.bulk-action-bar>
         <x-ui.button variant="on-dark" @click="mark('Active')">Mark active</x-ui.button>
         <x-ui.button variant="on-dark" @click="mark('Inactive')">Mark inactive</x-ui.button>
-        <x-ui.button variant="danger" @click="askDelete()">Delete</x-ui.button>
+        <x-ui.button variant="danger" @click="askDelete({ title: 'Delete selected rows?', noun: 'example row' })">Delete</x-ui.button>
     </x-ui.bulk-action-bar>
 
     <x-ui.data-table caption="Example records" :$columns class="rounded-2xl bg-white shadow-soft" />
@@ -54,11 +54,6 @@
         <h3 class="px-5 pt-4 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Loading state</h3>
         <x-ui.loading-state label="Example loading state" />
     </div>
-
-    <x-ui.confirm-dialog :id="$id.'-confirm'" title="Delete selected rows?" confirm-label="Delete" on-confirm="confirmDelete()"
-                         x-ref="confirm" @close="pendingDelete = []">
-        <span x-text="pendingDelete.length"></span> selected example row(s) will be removed.
-    </x-ui.confirm-dialog>
 
     <x-ui.record-inspector :id="$id.'-inspector'" x-ref="inspector" @close="inspectedId = null">
         <x-slot:title><span x-text="inspected?.name"></span></x-slot:title>

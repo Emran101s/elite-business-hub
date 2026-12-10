@@ -18,7 +18,7 @@
     <x-slot:title><span x-text="inspected ? inspected.title : 'New task'"></span></x-slot:title>
     <x-ui.record-form :$id :$fields>
         @can('delete-records')
-            <x-ui.button variant="danger" x-show="inspectedId !== null" @click="window.confirm('Delete this task?') && removeOne()">Delete</x-ui.button>
+            <x-ui.button variant="danger-soft" x-show="inspectedId !== null" @click="confirmRemoveOne({ title: 'Delete this task?', message: 'It will be removed from the task list, board and timeline.' })">Delete</x-ui.button>
         @endcan
     </x-ui.record-form>
     <x-ui.field label="Depends on (save to apply)" :for="$id.'-depends'" error="errors.depends_on_id" class="mt-4 border-t border-line pt-4">

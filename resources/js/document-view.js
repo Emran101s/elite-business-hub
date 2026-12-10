@@ -1,9 +1,15 @@
-import { formatDate } from './dates';
-import { documentTotals, lineTotals } from './document-totals';
-import { formatJOD } from './insights';
-import resourceList, { extend } from './resource-list';
+import { formatDate } from './dates.js';
+import { documentTotals, lineTotals } from './document-totals.js';
+import { formatJOD } from './insights.js';
+import resourceList, { extend } from './resource-list.js';
 
 const ACTIONS = { Issued: 'Issue', Paid: 'Mark paid', Fulfilled: 'Mark fulfilled', Cancelled: 'Cancel document' };
+
+/** Steps that lock a document are confirmed first; marking it paid or fulfilled is not, so those have no entry. */
+const CONFIRMATIONS = {
+    Issued: { title: 'Issue this document?', message: 'Once issued, it can no longer be edited.', confirmLabel: 'Issue', tone: 'primary', icon: 'lock' },
+    Cancelled: { title: 'Cancel this document?', message: 'It will be marked cancelled and can no longer be edited.', confirmLabel: 'Cancel document', cancelLabel: 'Keep it', icon: 'alert' },
+};
 
 /** Invoice and Sales order: the shared record behaviour plus line items and status steps. */
 export default function documentView(config) {
@@ -47,7 +53,7 @@ export default function documentView(config) {
         /** Saves any unsaved draft edits together with the status step. */
         async setStatus(status) {
             if (this.busy) return;
-            if (status !== 'Paid' && status !== 'Fulfilled' && !window.confirm(`${ACTIONS[status]}? This document can no longer be edited afterwards.`)) return;
+            if (CONFIRMATIONS[status] && !await this.$store.confirm.ask(CONFIRMATIONS[status])) return;
 
             const changes = this.editable ? { ...this.draft, status } : { status };
 

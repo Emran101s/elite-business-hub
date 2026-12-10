@@ -42,7 +42,7 @@
             </select>
             <x-ui.button variant="on-dark" @click="applyBulk()">Apply</x-ui.button>
             @if ($canDelete)
-                <x-ui.button variant="danger" @click="askDelete()">Delete</x-ui.button>
+                <x-ui.button variant="danger" @click="askDelete({ title: 'Delete selected tasks?', noun: 'task' })">Delete</x-ui.button>
             @endif
         </x-ui.bulk-action-bar>
 
@@ -51,10 +51,6 @@
             Use "New task" to plan the first piece of work for this event.
         </x-ui.empty-state>
 
-        <x-ui.confirm-dialog :id="$id.'-confirm'" title="Delete selected tasks?" confirm-label="Delete" on-confirm="confirmDelete()"
-                             x-ref="confirm" @close="pendingDelete = []">
-            <span x-text="pendingDelete.length"></span> selected task(s) will be removed.
-        </x-ui.confirm-dialog>
     </x-ui.needs-event>
 
     <x-ui.task-editor :$id />

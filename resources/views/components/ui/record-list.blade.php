@@ -19,7 +19,7 @@
     <x-ui.bulk-action-bar>
         {{ $bulk ?? '' }}
         @if ($canDelete)
-            <x-ui.button variant="danger" @click="askDelete()">Delete</x-ui.button>
+            <x-ui.button variant="danger" @click="askDelete({ title: 'Delete selected {{ $noun }}s?', noun: '{{ $noun }}' })">Delete</x-ui.button>
         @endif
     </x-ui.bulk-action-bar>
 @endif
@@ -30,11 +30,6 @@
 <x-ui.empty-state :icon="$emptyIcon" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading && !source.error" x-cloak>
     {{ $canWrite ? 'Use "'.$addLabel.'" to create the first one.' : 'Nothing has been added yet.' }}
 </x-ui.empty-state>
-
-<x-ui.confirm-dialog :id="$id.'-confirm'" :title="'Delete selected '.$noun.'s?'" confirm-label="Delete" on-confirm="confirmDelete()"
-                     x-ref="confirm" @close="pendingDelete = []">
-    <span x-text="pendingDelete.length"></span> selected {{ $noun }}(s) will be removed from the lists.
-</x-ui.confirm-dialog>
 
 <x-ui.record-inspector :id="$id.'-inspector'" x-ref="inspector" @close="inspectedId = null">
     <x-slot:title><span x-text="inspected ? inspected.{{ $titleKey }} : 'New {{ $noun }}'"></span></x-slot:title>

@@ -81,16 +81,39 @@ class ShellTest extends TestCase
             ->assertSee('No active event');
     }
 
+    public function test_the_one_confirm_dialog_is_mounted_for_every_module_to_ask_through(): void
+    {
+        $html = $this->actingAs(User::factory()->create())->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match('/<dialog\b[^>]*x-data="confirmHost"[^>]*>/s', $html, $dialog));
+        $this->assertSame(1, substr_count($html, 'id="confirm-title"'));
+
+        // Without these two the dialog opens but is never answered by Escape or a click on the backdrop.
+        $this->assertStringContainsString('@close="dismissed()"', $dialog[0]);
+        $this->assertStringContainsString('x-backdrop-close', $dialog[0]);
+    }
+
+    public function test_the_active_event_selector_is_wired_to_the_event_editor(): void
+    {
+        $html = $this->actingAs(User::factory()->create())->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match('/<select id="active-event"[^>]*>/s', $html, $select));
+
+        // The editor returns focus through the ref and clears its announcement through the handler.
+        $this->assertStringContainsString('x-ref="activeSelect"', $select[0]);
+        $this->assertStringContainsString('@change="selectEvent(', $select[0]);
+    }
+
     public function test_delete_controls_are_only_offered_to_administrators(): void
     {
-        $controls = ['Delete event', 'Delete drafts', 'Delete selected tasks?'];
+        $controls = ['Delete event', 'Delete drafts', 'Delete selected tasks?', 'askDelete(', 'confirmRemoveOne(', 'removeContact('];
 
         $staff = $this->actingAs(User::factory()->create())->get('/')->assertOk();
-        $staff->assertDontSee($controls[0])->assertDontSee('askDelete()', false);
-
         $admin = $this->actingAs(User::factory()->admin()->create())->get('/')->assertOk();
+
         foreach ($controls as $control) {
-            $admin->assertSee($control);
+            $staff->assertDontSee($control, false);
+            $admin->assertSee($control, false);
         }
     }
 

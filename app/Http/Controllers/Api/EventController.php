@@ -22,6 +22,11 @@ class EventController extends ResourceController
         ];
     }
 
+    protected function attributeNames(): array
+    {
+        return ['starts_on' => 'start date', 'ends_on' => 'end date', 'client_id' => 'client'];
+    }
+
     protected function present(Model $record): array
     {
         return [

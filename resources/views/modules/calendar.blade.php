@@ -106,7 +106,7 @@
         <x-slot:title><span x-text="inspected ? inspected.title : 'New activity'"></span></x-slot:title>
         <x-ui.record-form :$id :$fields>
             @can('delete-records')
-                <x-ui.button variant="danger" x-show="inspectedId !== null" @click="window.confirm('Delete this activity?') && removeOne()">Delete</x-ui.button>
+                <x-ui.button variant="danger-soft" x-show="inspectedId !== null" @click="confirmRemoveOne({ title: 'Delete this activity?', message: 'It will be removed from the calendar.' })">Delete</x-ui.button>
             @endcan
         </x-ui.record-form>
     </x-ui.record-inspector>

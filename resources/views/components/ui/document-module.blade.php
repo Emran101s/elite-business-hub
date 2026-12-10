@@ -48,7 +48,7 @@
 
     @if ($canDelete)
         <x-ui.bulk-action-bar>
-            <x-ui.button variant="danger" @click="askDelete()">Delete drafts</x-ui.button>
+            <x-ui.button variant="danger" @click="askDelete({ title: 'Delete selected drafts?', noun: '{{ $noun }}', note: 'Issued documents cannot be deleted.' })">Delete drafts</x-ui.button>
         </x-ui.bulk-action-bar>
     @endif
 
@@ -56,11 +56,6 @@
     <x-ui.empty-state :icon="config('orbit.modules.'.str_replace('_', '-', $type).'.icon')" :title="'No '.$noun.'s yet'" x-show="!rows.length && !source.loading">
         Use "New {{ $noun }}" to prepare the first one.
     </x-ui.empty-state>
-
-    <x-ui.confirm-dialog :id="$id.'-confirm'" title="Delete selected drafts?" confirm-label="Delete" on-confirm="confirmDelete()"
-                         x-ref="confirm" @close="pendingDelete = []">
-        <span x-text="pendingDelete.length"></span> selected {{ $noun }}(s) will be removed. Issued documents cannot be deleted.
-    </x-ui.confirm-dialog>
 
     <x-ui.record-inspector :id="$id.'-inspector'" :eyebrow="'ORBIT / '.strtoupper($label)" class="!max-w-xl" x-ref="inspector" @close="inspectedId = null">
         <x-slot:title><span x-text="inspected ? inspected.number : 'New {{ $noun }}'"></span></x-slot:title>
@@ -151,8 +146,8 @@
                 <a class="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold transition-colors hover:bg-canvas" x-show="inspectedId !== null" target="_blank" rel="noopener"
                    :href="'/documents/' + inspectedId + '/print'">{{ svg('lucide-printer', 'size-3.5', ['aria-hidden' => 'true']) }} Print or save PDF</a>
                 @if ($canDelete)
-                    <x-ui.button variant="danger" x-show="inspectedId !== null && editable"
-                                 @click="window.confirm('Delete this draft?') && removeOne()">Delete</x-ui.button>
+                    <x-ui.button variant="danger-soft" class="ml-auto" x-show="inspectedId !== null && editable"
+                                 @click="confirmRemoveOne({ title: 'Delete this draft?', message: 'The draft will be removed.' })">Delete</x-ui.button>
                 @endif
             </div>
         </form>

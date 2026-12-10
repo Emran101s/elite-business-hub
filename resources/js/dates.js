@@ -36,3 +36,16 @@ export function monthGrid(iso) {
 export const formatDate = (iso, options = { day: 'numeric', month: 'short', year: 'numeric' }) => (
     iso ? toDate(iso).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' }) : ''
 );
+
+/** "19 Dec – 21 Dec 2026". One date, or none, degrades to a plain label. */
+export function formatRange(from, to) {
+    if (!from || !to || from === to) return formatDate(from || to);
+
+    // The year is only repeated when the range crosses a year end.
+    const options = from.slice(0, 4) === to.slice(0, 4) ? { day: 'numeric', month: 'short' } : undefined;
+
+    return `${formatDate(from, options)} – ${formatDate(to)}`;
+}
+
+/** Days covered, counting both ends: a one-day event spans 1. */
+export const spanDays = (from, to) => daysBetween(from, to) + 1;

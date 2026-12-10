@@ -76,18 +76,18 @@ row: **unverified against original V4**.
 | Component | File | Behaviour | Data | Tests |
 |---|---|---|---|---|
 | Design tokens | `resources/css/app.css` | warm greys, one orange accent, black pill buttons, soft shadows | n/a | screenshots |
-| Shell, header, rail, dock | `views/dashboard.blade.php`, `components/shell/` | landscape control room | n/a | `ShellTest`; fullscreen untested |
+| Shell, header, rail, dock | `views/dashboard.blade.php`, `components/shell/` | landscape control room | n/a | `ShellTest`, `tests/js/shell.test.js`; fullscreen untested |
 | Panes and widgets | `resources/js/workspace.js`, `shell.js` | split, swap, resize, drag, minimize | backend (per account) and browser | `tests/js/workspace.test.js` |
 | Sign-in | `app/Http/Controllers/Auth/` | throttled, no public registration | backend | `ShellTest` |
-| Shared components | `components/ui/` | table, bulk bar, dialogs, inspector, forms | n/a | `ComponentGalleryTest`, `table.test.js` |
+| Shared components | `components/ui/` | table, bulk bar, dialogs, inspector, forms | n/a | `ComponentGalleryTest`, `ShellTest`, `table.test.js`, `confirm.test.js`, `dialogs.test.js`, `bulk-delete.test.js` |
 | Users | `modules/users`, `UserController` | list, roles, status, bulk actions | backend | `DirectoryApiTest` |
 | Clients and contacts | `modules/clients`, `ClientController`, `ContactController`, `ActivityController` | list, contacts, activity history | backend | `DirectoryApiTest` |
-| Events | `components/shell/event-switcher`, `EventController` | choose and edit the active event | backend | `DirectoryApiTest` |
+| Events | `components/shell/event-switcher`, `EventController` | choose and edit the active event | backend | `DirectoryApiTest`, `OperationsApiTest`, `event-editor.test.js` |
 | Tasks, board, timeline | `modules/tasks`, `board`, `timeline`, `TaskController` | bulk edits, drag, dependencies | backend | `OperationsApiTest`, `insights.test.js` |
 | Calendar | `modules/calendar`, `CalendarController` | month, week, agenda, layers | backend | `OperationsApiTest`, `insights.test.js` |
 | CRM | `modules/crm`, `OpportunityController` | pipeline, weighted forecast | backend | `OperationsApiTest`, `insights.test.js` |
 | Cards, People | `modules/cards`, `people` | read-only summaries of the active event | derived from backend | `insights.test.js` (figures); browser check |
-| Invoice, Sales order | `components/ui/document-module`, `DocumentController`, `DocumentTotals` | line taxes, status steps, numbering | backend | `DocumentApiTest`, `document-totals.test.js` |
+| Invoice, Sales order | `components/ui/document-module`, `DocumentController`, `DocumentTotals` | line taxes, status steps, numbering | backend | `DocumentApiTest`, `document-totals.test.js`, `document-view.test.js` |
 | Print view | `views/documents/print.blade.php` | A4 print styles | backend | `DocumentApiTest`; one PDF checked by eye |
 | Component gallery | `views/gallery/` | local development only | demo, saves nothing | `ComponentGalleryTest` |
 
@@ -99,6 +99,7 @@ There are no automated browser tests, and no screen reader or other browser was 
 
 - Keep module UI state in `moduleStore.for(key)` and server records in `Alpine.store('data')`.
 - Take bulk-action targets from `actionableIds()`; enforce the same limit and permissions on the server.
+- Ask for confirmation with `$store.confirm.ask({ title, message, ... })` and await the answer. The one dialog lives in the base layout: do not render a dialog per module or call `window.confirm`.
 - Render icons with `svg()`. `<x-lucide-*>` writes an extra compiled view per use and slows cold loads.
 - Change `DocumentTotals.php` and `document-totals.js` together; both read `tests/fixtures/document-totals.json`.
 
@@ -121,7 +122,6 @@ There are no automated browser tests, and no screen reader or other browser was 
 - Pagination: lists load every record.
 - File uploads, exports other than printing, and email sending.
 - Widget layout is saved per account, not per event.
-- Single records are deleted behind the browser's own confirm box, not the ORBIT dialog.
 - A soft-deleted user's email address stays taken.
 - If a board or pipeline move fails offline, the card's menu keeps the attempted value (the error says it was not saved).
 - Widths below 1024px are not designed or checked.
