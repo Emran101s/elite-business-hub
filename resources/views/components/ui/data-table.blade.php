@@ -4,7 +4,7 @@
     badge (render as a status badge) and detail (a second key shown under the value).
 
     Below 640px each record stacks into a card: the first column is its title, the others
-    follow as "label: value" lines, and the header becomes a bar of sort buttons. The explicit
+    follow as "label: value" lines (empty ones are left out), and the header becomes a bar of sort buttons. The explicit
     roles keep table semantics for assistive technology once the layout is no longer a table.
 --}}
 <div {{ $attributes->class('sm:overflow-x-auto') }}>
@@ -40,7 +40,7 @@
                         <td role="cell" @class([
                             'px-3 py-3.5 sm:whitespace-nowrap max-sm:col-start-2 max-sm:min-w-0 max-sm:p-0',
                             'max-sm:col-span-2 max-sm:flex max-sm:items-baseline max-sm:justify-between max-sm:gap-3' => ! $loop->first,
-                        ])>
+                        ]) @unless ($loop->first) :class="(row.{{ $column['key'] }} ?? '') === '' && 'max-sm:!hidden'" @endunless>
                             @unless ($loop->first)
                                 <span class="shrink-0 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase sm:hidden" aria-hidden="true">{{ $column['label'] }}</span>
                             @endunless
