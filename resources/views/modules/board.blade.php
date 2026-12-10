@@ -4,7 +4,7 @@
     $id = "board-$side";
     $tones = ['To do' => 'bg-slate-400', 'In progress' => 'bg-accent', 'Review' => 'bg-accent-strong', 'Done' => 'bg-signal'];
 @endphp
-<div class="@container p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('board')) }})">
+<div class="@container p-3 sm:p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('board')) }})">
     <x-ui.needs-event>
         <x-ui.source-status />
         <div class="flex items-center justify-between gap-2">

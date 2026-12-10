@@ -23,7 +23,7 @@
         ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => Client::STATUSES, 'half' => true],
     ];
 @endphp
-<div class="@container space-y-4 p-4" x-data="resourceList({{ Js::from($config) }})">
+<div class="@container space-y-4 p-3 sm:p-4" x-data="resourceList({{ Js::from($config) }})">
     <x-ui.record-list :$id :$columns :$fields :statuses="Client::STATUSES" noun="client" add-label="Add client"
                       :$canDelete empty-icon="building-2">
         <x-slot:bulk>

@@ -32,7 +32,7 @@
     ];
     $input = 'control !px-2.5 !py-1.5';
 @endphp
-<div class="@container space-y-4 p-4" x-data="documentView({{ Js::from($config) }})">
+<div class="@container space-y-4 p-3 sm:p-4" x-data="documentView({{ Js::from($config) }})">
     <x-ui.source-status />
     <div class="grid grid-cols-1 gap-3 @xs:grid-cols-3">
         <x-ui.metric-card label="{{ $label }}s" icon="files"><span x-text="rows.length"></span></x-ui.metric-card>

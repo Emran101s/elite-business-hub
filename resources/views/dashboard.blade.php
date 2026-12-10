@@ -6,15 +6,15 @@
     'savedLayout' => auth()->user()->layout,
 ])
 <x-layouts.base title="Control room">
-    <div class="min-h-screen p-3" x-data="orbitShell({{ Js::from($config) }})"
+    <div class="min-h-screen p-1.5 sm:p-3" x-data="orbitShell({{ Js::from($config) }})"
          @resize.window="fitWidgets()" @fullscreenchange.document="fullscreen = !!document.fullscreenElement">
-        <div x-ref="shell" class="relative mx-auto flex h-[calc(100vh-24px)] min-h-[740px] max-w-[1920px] flex-col overflow-hidden rounded-shell bg-canvas shadow-float">
+        <div x-ref="shell" class="relative mx-auto flex h-[calc(100vh-12px)] sm:h-[calc(100vh-24px)] min-h-[740px] max-w-[1920px] flex-col overflow-hidden rounded-shell bg-canvas shadow-float">
             <x-shell.header />
 
             <div class="flex min-h-0 flex-1">
                 <x-shell.module-rail />
 
-                <main class="flex min-w-0 flex-1 flex-col px-3 pt-1 pb-24 sm:px-5">
+                <main class="flex min-w-0 flex-1 flex-col pt-1 pr-2 pb-24 pl-1 sm:px-5">
                     <div class="mb-4 flex justify-between gap-3">
                         <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Landscape canvas<span class="text-accent">.</span></h1>
                         <div class="flex gap-2" x-show="!narrow">

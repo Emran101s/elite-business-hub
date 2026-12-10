@@ -1,5 +1,5 @@
 @php($config = ['key' => 'people', 'resource' => 'users', 'needs' => ['tasks', 'events', 'clients', 'contacts']])
-<div class="@container p-4" x-data="overviewView({{ Js::from($config) }})">
+<div class="@container p-3 sm:p-4" x-data="overviewView({{ Js::from($config) }})">
     <x-ui.needs-event>
         <x-ui.source-status />
         <div class="grid grid-cols-1 gap-3 @xs:grid-cols-3">

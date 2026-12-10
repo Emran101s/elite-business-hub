@@ -24,7 +24,7 @@
         ['name' => 'password', 'label' => 'Password (12+ characters; blank keeps the current one)', 'type' => 'password'],
     ];
 @endphp
-<div class="@container space-y-4 p-4" x-data="resourceList({{ Js::from($config) }})">
+<div class="@container space-y-4 p-3 sm:p-4" x-data="resourceList({{ Js::from($config) }})">
     @unless ($canWrite)
         <p class="flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-xs text-accent-text">
             {{ svg('lucide-lock', 'size-4 shrink-0', ['aria-hidden' => 'true']) }}

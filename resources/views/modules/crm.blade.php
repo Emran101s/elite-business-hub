@@ -20,7 +20,7 @@
         ['name' => 'next_action', 'label' => 'Next action'],
     ];
 @endphp
-<div class="@container space-y-4 p-4" x-data="pipelineView({{ Js::from($config) }})">
+<div class="@container space-y-4 p-3 sm:p-4" x-data="pipelineView({{ Js::from($config) }})">
     <x-ui.source-status />
     <div class="grid grid-cols-1 gap-3 @sm:grid-cols-3">
         <x-ui.metric-card label="Open pipeline" icon="wallet"><span class="text-lg" x-text="money(totals.open)"></span></x-ui.metric-card>

@@ -1,5 +1,5 @@
 @php($id = "timeline-$side")
-<div class="@container p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('timeline')) }})">
+<div class="@container p-3 sm:p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('timeline')) }})">
     <x-ui.needs-event>
         <x-ui.source-status />
         <div class="flex flex-wrap items-center gap-2">
@@ -12,11 +12,11 @@
         </div>
 
         <div class="mt-3 flex overflow-hidden rounded-2xl bg-white text-xs shadow-soft" x-show="gantt.rows.length">
-            <div class="w-40 shrink-0 border-r border-line bg-white">
-                <div class="flex h-10 items-center border-b border-line px-3 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Workstream / task</div>
+            <div class="w-24 shrink-0 border-r border-line bg-white @md:w-40 @4xl:w-64">
+                <div class="flex h-10 items-center border-b border-line px-3 text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase"><span class="truncate"><span class="hidden @md:inline">Workstream / </span>Task</span></div>
                 <template x-for="row in gantt.rows" :key="row.task.id">
                     <button type="button" class="block h-8 w-full truncate border-b border-line px-3 text-left transition-colors hover:bg-accent-wash" @click="inspect(row.task.id)">
-                        <span class="text-slate-500" x-show="row.task.stream" x-text="row.task.stream + ' · '"></span><span class="font-semibold" x-text="row.task.title"></span>
+                        <span class="hidden text-slate-500 @md:inline" x-show="row.task.stream" x-text="row.task.stream + ' · '"></span><span class="font-semibold" x-text="row.task.title"></span>
                     </button>
                 </template>
             </div>

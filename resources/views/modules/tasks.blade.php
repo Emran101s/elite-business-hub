@@ -11,7 +11,7 @@
         ['key' => 'stream', 'label' => 'Workstream'],
     ];
 @endphp
-<div class="@container p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('tasks')) }})">
+<div class="@container p-3 sm:p-4" x-data="taskView({{ Js::from(\App\Support\TaskModuleConfig::make('tasks')) }})">
     <x-ui.needs-event>
         <x-ui.source-status />
         <div class="grid grid-cols-3 gap-3">

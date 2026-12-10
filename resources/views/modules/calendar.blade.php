@@ -21,7 +21,7 @@
     $chip = "{ 'bg-dark text-white': item.layer === 'Production', 'bg-accent-soft text-accent-text': item.layer === 'Logistics', 'bg-emerald-50 text-emerald-700': item.layer === 'Approvals', 'bg-slate-200 text-ink': item.layer === 'Meetings', 'border border-line bg-white text-slate-600': item.layer === 'Tasks' }";
     $dot = "{ 'bg-dark': layer === 'Production', 'bg-accent': layer === 'Logistics', 'bg-signal': layer === 'Approvals', 'bg-slate-400': layer === 'Meetings', 'bg-white ring-1 ring-slate-400': layer === 'Tasks' }";
 @endphp
-<div class="@container p-4" x-data="calendarView({{ Js::from($config) }})">
+<div class="@container p-3 sm:p-4" x-data="calendarView({{ Js::from($config) }})">
     <x-ui.needs-event>
         <x-ui.source-status />
         <div class="flex flex-wrap items-center gap-2">
