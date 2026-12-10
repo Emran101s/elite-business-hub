@@ -62,6 +62,7 @@
     <main class="sheet mx-auto my-4 max-w-[210mm] rounded-3xl bg-white p-6 text-xs shadow-soft sm:p-10">
         <header class="flex flex-wrap justify-between gap-6 border-b-2 border-accent pb-5">
             <div>
+                <img src="{{ asset('brand/ebh-logo.svg') }}" alt="Elite Business Hub" width="151" height="56" class="mb-3 h-14 w-auto">
                 @isset($company['name'])
                     <div class="text-lg font-extrabold tracking-tight" dir="auto">{{ $company['name'] }}</div>
                 @endisset

@@ -1,7 +1,7 @@
 <x-layouts.base title="Sign in" description="Sign in to the ORBIT event control room.">
-    <main class="relative grid min-h-screen place-items-center overflow-hidden p-4">
-        <div class="pointer-events-none absolute -top-40 -right-32 size-[28rem] rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-accent-soft blur-3xl" aria-hidden="true"></div>
+    <main class="relative grid min-h-screen place-items-center overflow-hidden bg-dark bg-cover bg-center p-4" style="background-image: url('{{ asset('brand/constellation-night.svg') }}')">
+        <div class="pointer-events-none absolute -top-40 -right-32 size-[28rem] rounded-full bg-accent/30 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-beam/15 blur-3xl" aria-hidden="true"></div>
 
         <div class="relative w-full max-w-md rounded-shell bg-white p-8 shadow-float sm:p-10">
             <x-ui.brand />
