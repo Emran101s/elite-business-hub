@@ -14,7 +14,7 @@
             <div class="flex min-h-0 flex-1">
                 <x-shell.module-rail />
 
-                <main class="flex min-w-0 flex-1 flex-col pt-1 pr-2 pb-24 pl-1 sm:px-5">
+                <main class="flex min-w-0 flex-1 flex-col px-2 pt-1 pb-24 sm:px-5">
                     <div class="mb-4 flex justify-between gap-3">
                         <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Landscape canvas<span class="text-accent">.</span></h1>
                         <div class="flex gap-2" x-show="!narrow">

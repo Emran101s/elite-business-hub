@@ -1,7 +1,7 @@
-<nav aria-label="Dock" class="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-dark/95 p-2 shadow-float ring-1 ring-white/10 backdrop-blur">
-    @foreach (config('orbit.dock') as $key)
-        @php($module = config("orbit.modules.$key"))
-        <button type="button" class="group relative grid size-10 place-items-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+{{-- On phones the module rail is hidden, so the dock lists every module and scrolls sideways. --}}
+<nav aria-label="Dock" class="absolute inset-x-2 bottom-5 z-30 flex items-center gap-1.5 overflow-x-auto rounded-full bg-dark/95 p-2 shadow-float ring-1 ring-white/10 backdrop-blur [scrollbar-width:none] sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:overflow-visible">
+    @foreach (\App\Support\ModuleRegistry::all() as $key => $module)
+        <button type="button" @class(['group relative grid size-10 shrink-0 place-items-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white', 'sm:hidden' => ! in_array($key, config('orbit.dock'), true)])
                 :class="isOpen('{{ $key }}') && 'bg-white !text-dark hover:bg-white'"
                 :aria-pressed="isOpen('{{ $key }}')"
                 @click="open('{{ $key }}')" title="{{ $module['label'] }}" aria-label="{{ $module['label'] }}">
