@@ -133,5 +133,6 @@ class DirectoryApiTest extends TestCase
         $this->assertSame(['ratio' => 50], $user->refresh()->layout);
         $this->assertNull($other->refresh()->layout);
         $this->putJson('/api/layout', ['layout' => 'not json'])->assertUnprocessable();
+        $this->putJson('/api/layout', ['layout' => str_repeat('[', 101).str_repeat(']', 101)])->assertUnprocessable();
     }
 }

@@ -49,7 +49,9 @@ Set these in `.env`. Nothing is invented when they are empty; the print page war
     php artisan test
     npm test
 
-The PHP tests run on an in-memory SQLite database (`phpunit.xml`), so they never touch the MySQL data.
+The PHP tests run on an in-memory SQLite database (`phpunit.xml`). They rebuild whatever database they
+connect to, so `tests/TestCase.php` refuses to start unless that is in-memory SQLite or a database whose
+name ends in `_test`.
 
 ## Roles
 

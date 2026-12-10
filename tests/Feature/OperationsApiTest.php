@@ -36,6 +36,12 @@ class OperationsApiTest extends TestCase
             ->assertJsonValidationErrors(['client_id' => 'The selected client is invalid.']);
     }
 
+    public function test_a_date_before_the_year_1000_is_rejected(): void
+    {
+        $this->postJson('/api/events', ['name' => 'Leap', 'status' => 'Planned', 'starts_on' => '0000-02-29'])
+            ->assertUnprocessable()->assertJsonValidationErrors('starts_on');
+    }
+
     public function test_a_created_event_returns_its_id_and_only_administrators_can_delete_it(): void
     {
         $id = $this->postJson('/api/events', ['name' => 'Gala', 'status' => 'Planned'])->assertCreated()

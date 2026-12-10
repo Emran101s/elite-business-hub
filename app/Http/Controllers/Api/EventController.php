@@ -16,8 +16,8 @@ class EventController extends ResourceController
             'name' => ['required', 'string', 'max:255'],
             'client_id' => ['nullable', 'integer', Rule::exists('clients', 'id')->withoutTrashed()],
             'venue' => ['nullable', 'string', 'max:255'],
-            'starts_on' => ['nullable', 'date_format:Y-m-d'],
-            'ends_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:starts_on'],
+            'starts_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1000-01-01'],
+            'ends_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1000-01-01', 'after_or_equal:starts_on'],
             'status' => ['required', Rule::in(Event::STATUSES)],
         ];
     }

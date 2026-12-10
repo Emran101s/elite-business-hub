@@ -16,7 +16,7 @@ class CalendarController extends EventScopedController
             'event_id' => $this->eventRule(),
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', Rule::in(CalendarEntry::CATEGORIES)],
-            'date' => ['required', 'date_format:Y-m-d'],
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:1000-01-01'],
             'starts_at' => ['nullable', 'date_format:H:i'],
             'ends_at' => ['nullable', 'date_format:H:i', 'after:starts_at'],
             'notes' => ['nullable', 'string', 'max:2000'],

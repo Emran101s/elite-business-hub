@@ -24,8 +24,8 @@ class TaskController extends EventScopedController
             'tags' => ['nullable', 'string', 'max:255'],
             'status' => ['required', Rule::in(Task::STATUSES)],
             'priority' => ['required', Rule::in(Task::PRIORITIES)],
-            'start_on' => ['nullable', 'date_format:Y-m-d'],
-            'due_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:start_on'],
+            'start_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1000-01-01'],
+            'due_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1000-01-01', 'after_or_equal:start_on'],
             'is_milestone' => ['boolean'],
         ];
     }
