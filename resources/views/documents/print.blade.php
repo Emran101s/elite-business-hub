@@ -24,10 +24,22 @@
             tr, .keep-together { break-inside: avoid; }
             * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
+
+        /* On a phone screen each line stacks, so the total is visible without scrolling sideways. Print keeps the table. */
+        @media screen and (max-width: 639px) {
+            .lines { display: block; min-width: 0; }
+            .lines thead { display: none; }
+            .lines tbody { display: block; }
+            .lines tr { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 10px 0; }
+            .lines td { padding: 0; }
+            .lines td:first-child { font-weight: 600; padding-bottom: 2px; }
+            .lines td[data-label] { display: flex; justify-content: space-between; gap: 16px; text-align: right; }
+            .lines td[data-label]::before { content: attr(data-label); flex-shrink: 0; color: #64748b; font-weight: 400; text-align: left; }
+        }
     </style>
 </head>
 <body class="bg-outer text-ink">
-    <div class="screen-only mx-auto mt-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 rounded-full bg-white py-2 pr-2 pl-5 text-xs shadow-soft">
+    <div class="screen-only mx-auto mt-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-3 pl-5 text-xs shadow-soft sm:rounded-full sm:py-2 sm:pr-2">
         <span class="text-slate-600">Use your browser's print dialog and choose "Save as PDF" to make a PDF.</span>
         <button type="button" class="flex items-center gap-2 rounded-full bg-dark px-5 py-2.5 font-semibold text-white transition-colors hover:bg-accent-strong" onclick="window.print()">
             {{ svg('lucide-printer', 'size-3.5', ['aria-hidden' => 'true']) }} Print
@@ -88,7 +100,7 @@
         </section>
 
         <div class="mt-6 overflow-x-auto">
-        <table class="w-full min-w-[520px] border-collapse text-left">
+        <table class="lines w-full min-w-[520px] border-collapse text-left">
             <thead>
                 <tr class="bg-canvas text-[10px] tracking-[0.1em] text-slate-600 uppercase">
                     <th class="rounded-l-xl p-2.5">Description</th>
@@ -103,10 +115,11 @@
                 @forelse ($totals['lines'] as $line)
                     <tr class="border-b border-line align-top">
                         <td class="p-2" dir="auto">{{ $line['description'] }}</td>
-                        <td class="p-2 text-right">{{ $quantity($line['quantity']) }}</td>
-                        <td class="p-2 text-right">{{ Money::format($line['rate_fils']) }}</td>
-                        <td class="p-2 text-right">{{ Money::format($line['amount_fils']) }}</td>
-                        <td class="p-2">
+                        <td class="p-2 text-right" data-label="Qty">{{ $quantity($line['quantity']) }}</td>
+                        <td class="p-2 text-right" data-label="Rate">{{ Money::format($line['rate_fils']) }}</td>
+                        <td class="p-2 text-right" data-label="Amount">{{ Money::format($line['amount_fils']) }}</td>
+                        <td class="p-2" data-label="Tax">
+                            <div>
                             @forelse ($line['taxes'] as $index => $tax)
                                 <div>
                                     <span dir="auto">{{ $tax['name'] }}</span> {{ $percent($tax['rate']) }}{{ $tax['compound'] ? ' (compound)' : '' }}:
@@ -115,8 +128,9 @@
                             @empty
                                 <span class="text-slate-500">None</span>
                             @endforelse
+                            </div>
                         </td>
-                        <td class="p-2 text-right font-semibold">{{ Money::format($line['total_fils']) }}</td>
+                        <td class="p-2 text-right font-semibold" data-label="Total">{{ Money::format($line['total_fils']) }}</td>
                     </tr>
                 @empty
                     <tr><td class="p-4 text-slate-500" colspan="6">No lines yet.</td></tr>
