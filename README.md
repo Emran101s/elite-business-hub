@@ -18,13 +18,17 @@ Phases 3 to 6 have not been reviewed yet.
     npm install
     copy .env.example .env      # first time only
     php artisan key:generate    # first time only
-    php artisan migrate         # run again after every update
+    php artisan migrate         # run again after every update; offers to create the database
     npm run build
     php artisan orbit:create-user
 
 Then open the site through Laravel Herd, or run `php artisan serve`.
 
 `orbit:create-user` asks whether the account is an Administrator. The first one should be.
+
+**Database.** The app uses MySQL: `.env.example` points at a database named `orbit` on `127.0.0.1:3306`
+as `root` with no password, which matches Laravel Herd's MySQL service. Change the `DB_*` values in
+`.env` for any other server. Sessions, cache and the queue are stored there too, so MySQL must be running.
 
 **First load is slow on Windows.** After views change, the first page load can take about 30 seconds,
 because each freshly compiled view is slow to read the first time (antivirus scanning is the likely
@@ -44,6 +48,8 @@ Set these in `.env`. Nothing is invented when they are empty; the print page war
 
     php artisan test
     npm test
+
+The PHP tests run on an in-memory SQLite database (`phpunit.xml`), so they never touch the MySQL data.
 
 ## Roles
 

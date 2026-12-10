@@ -40,8 +40,9 @@
 
             <x-ui.card title="Event pulse" icon="heart-pulse">
                 <div class="text-sm font-bold" dir="auto" x-text="activeEvent?.name"></div>
-                <p class="mt-0.5 text-slate-500" x-text="[activeEvent?.status, activeEvent?.venue, formatDate(activeEvent?.starts_on)].filter(Boolean).join(' · ')"></p>
-                <p class="mt-3 rounded-2xl bg-canvas px-3 py-2" x-text="metrics.nextMilestone ? 'Next milestone: ' + metrics.nextMilestone.title + ', ' + formatDate(metrics.nextMilestone.due_on) : 'No upcoming milestone.'"></p>
+                <p class="mt-0.5 text-slate-500"><template x-for="(part, index) in [activeEvent?.status, activeEvent?.venue, formatDate(activeEvent?.starts_on)].filter(Boolean)" :key="index"><span><span x-show="index" aria-hidden="true"> · </span><bdi x-text="part"></bdi></span></template></p>
+                <p class="mt-3 rounded-2xl bg-canvas px-3 py-2" x-show="metrics.nextMilestone">Next milestone: <bdi class="font-semibold" x-text="metrics.nextMilestone?.title"></bdi>, <span x-text="formatDate(metrics.nextMilestone?.due_on)"></span></p>
+                <p class="mt-3 rounded-2xl bg-canvas px-3 py-2 text-slate-500" x-show="!metrics.nextMilestone">No upcoming milestone.</p>
             </x-ui.card>
 
             <x-ui.card title="Alerts" icon="bell">
@@ -60,7 +61,7 @@
             <x-ui.card title="Client summary" icon="building-2">
                 <div x-show="client">
                     <div class="text-sm font-bold" dir="auto" x-text="client?.name"></div>
-                    <p class="text-slate-500" x-text="[client?.industry, client?.status, client?.contact].filter(Boolean).join(' · ')"></p>
+                    <p class="text-slate-500"><template x-for="(part, index) in [client?.industry, client?.status, client?.contact].filter(Boolean)" :key="index"><span><span x-show="index" aria-hidden="true"> · </span><bdi x-text="part"></bdi></span></template></p>
                 </div>
                 <p x-show="!client" class="text-slate-500">This event has no client linked.</p>
             </x-ui.card>
