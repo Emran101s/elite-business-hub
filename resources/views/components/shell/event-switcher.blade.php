@@ -16,7 +16,7 @@
         ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => Event::STATUSES],
     ];
 @endphp
-<div {{ $attributes->class('mx-auto flex w-full max-w-xl min-w-0 items-center gap-2 rounded-full bg-white py-1.5 pr-2 pl-3 text-xs sm:pl-4 shadow-soft ring-1 ring-transparent transition focus-within:ring-accent') }}
+<div {{ $attributes->class('mx-auto flex w-full max-w-xl min-w-0 items-center gap-1 rounded-full bg-white py-0.5 pr-0.5 pl-3 text-xs shadow-soft sm:gap-2 sm:py-1.5 sm:pr-2 sm:pl-4 ring-1 ring-transparent transition focus-within:ring-accent') }}
      x-data="eventEditor({{ Js::from($config) }})">
     <span class="size-2 shrink-0 rounded-full max-sm:hidden" :class="activeEvent ? 'bg-signal' : 'bg-slate-300'" aria-hidden="true"></span>
     <label for="active-event" class="shrink-0 text-slate-500 max-sm:sr-only">Active event</label>
@@ -26,10 +26,10 @@
             <option :value="event.id" :selected="event.id === activeEventId" x-text="event.name"></option>
         </template>
     </select>
-    <button type="button" class="grid size-7 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-canvas hover:text-ink" x-show="activeEvent" x-cloak @click="inspect(activeEventId)" aria-label="Edit active event" title="Edit event">
+    <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full text-slate-500 sm:size-7 hover:bg-canvas hover:text-ink" x-show="activeEvent" x-cloak @click="inspect(activeEventId)" aria-label="Edit active event" title="Edit event">
         {{ svg('lucide-pencil', 'size-3.5', ['aria-hidden' => 'true']) }}
     </button>
-    <button type="button" class="grid size-8 shrink-0 place-items-center rounded-full bg-dark text-white hover:bg-accent" @click="openCreate()" aria-label="New event" title="New event">
+    <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full bg-dark sm:size-8 text-white hover:bg-accent" @click="openCreate()" aria-label="New event" title="New event">
         {{ svg('lucide-plus', 'size-4', ['aria-hidden' => 'true']) }}
     </button>
     <span class="sr-only" role="status" x-text="announcement"></span>
